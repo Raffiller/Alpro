@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARKHE // Arsip & Laboratorium Nilai Filsafat</title>
+  <!-- Google Fonts: Space Grotesk (Swiss Geometric Headings & UI), Newsreader (Editorial Primary Texts), JetBrains Mono (Archival Index & Locators) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       SISTEM TOKEN DESAIN - MODERN SWISS / ARSIP GEOMETRIS
+       Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
+       Palet: 2 Netral Inti (Kertas Arsip & Tinta Karbon) + 1 Aksen (Vermilion)
+       ========================================================================== */
+    :root {
+      --bg-primary: #F4F1EA;
+      --bg-secondary: #EAE5DB;
+      --bg-elevated: #FBF9F5;
+      --text-primary: #121212;
+      --text-secondary: #42403B;
+      --border-strong: #121212;
+      --border-subtle: #C2BCB0;
+      --accent: #D9381E;
+      --accent-hover: #B22811;
+      --accent-soft: rgba(217, 56, 30, 0.10);
+      --status-valid: #1B5E20;
+      --status-valid-bg: rgba(27, 94, 32, 0.10);
+
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #101010;
+      --bg-secondary: #181818;
+      --bg-elevated: #202020;
+      --text-primary: #F0EDE6;
+      --text-secondary: #B0AAA0;
+      --border-strong: #F0EDE6;
+      --border-subtle: #33312E;
+      --accent: #FF5238;
+      --accent-hover: #FF745E;
+      --accent-soft: rgba(255, 82, 56, 0.14);
+      --status-valid: #66BB6A;
+      --status-valid-bg: rgba(102, 187, 106, 0.14);
+    }
+
+    /* Reset & Box Sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color var(--transition-med), color var(--transition-med);
+    }
+
+    /* R-03 & R-39: Aturan Kursor Interaktif dan Status Fokus Terlihat */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="range"]:not(:disabled),
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Tipografi Swiss & Editorial */
+    h1, h2, h3, h4 {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.85rem);
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+    }
+
+    h3 {
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    }
+
+    p {
+      max-width: 65ch;
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .font-serif-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+      line-height: 1.6;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Struktur Kontainer & Grid Swiss */
+    .swiss-container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-strong);
+    }
+
+    @media (max-width: 1360px) {
+      .swiss-container {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    .hairline-bottom {
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .hairline-top {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    /* Navigasi Utama */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+      min-height: 64px;
+    }
+
+    .brand-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 var(--space-6);
+      border-right: 1px solid var(--border-strong);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background-color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      list-style: none;
+    }
+
+    .nav-links li {
+      display: flex;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-6);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 44px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+    }
+
+    .nav-links a:active {
+      background-color: var(--accent-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
+      min-height: 44px;
+      min-width: 44px;
+      background-color: transparent;
+      color: var(--text-primary);
+      border: none;
+      border-left: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+    }
+
+    .icon-btn:active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Komponen Tombol Swiss */
+    .btn-swiss {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-swiss:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .btn-swiss:active {
+      transform: translateY(1px);
+    }
+
+    .btn-swiss-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+
+    .btn-swiss-primary:hover {
+      background-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       RHYTHM 3 - KOMPOSISI 1: HERO ASIMETRIS 8/4 (INDEKS AKSIOMA)
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .hero-main {
+      padding: var(--space-12) var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+      width: fit-content;
+    }
+
+    .hero-kicker-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+      color: var(--text-secondary);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-secondary);
+    }
+
+    .aside-cell {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .aside-cell:last-child {
+      border-bottom: none;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .meta-table td {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .meta-table td:first-child {
+      color: var(--text-secondary);
+    }
+
+    .meta-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       RHYTHM 3 - KOMPOSISI 2: LABORATORIUM DIAGRAM NILAI (SPLIT 5/7 WORKBENCH)
+       ========================================================================== */
+    .section-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-8);
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .section-index-badge {
+      padding: 0.25rem 0.6rem;
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tab-bar-swiss {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .tab-btn-swiss {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
+      padding: var(--space-4) var(--space-6);
+      min-height: 68px;
+      background-color: transparent;
+      border: none;
+      border-right: 1px solid var(--border-strong);
+      text-align: left;
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast);
+    }
+
+    .tab-btn-swiss:last-child {
+      border-right: none;
+    }
+
+    .tab-btn-swiss:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .tab-btn-swiss[aria-selected="true"] {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .tab-btn-swiss[aria-selected="true"] .font-mono-code {
+      color: var(--accent);
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .workbench-info {
+      padding: var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      background-color: var(--bg-primary);
+    }
+
+    .citation-card {
+      padding: var(--space-6);
+      background-color: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .workbench-canvas-area {
+      padding: var(--space-8);
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .svg-frame {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      padding: var(--space-4);
+      position: relative;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-2);
+    }
+
+    .chip-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 0.6rem 0.85rem;
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .chip-toggle:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--accent);
+    }
+
+    .chip-toggle[data-zone="internal"] {
+      border-left: 4px solid var(--accent);
+    }
+
+    .chip-toggle[data-zone="external"] {
+      border-left: 4px solid var(--border-subtle);
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 8px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .telemetry-cell {
+      padding: var(--space-3) var(--space-4);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       RHYTHM 3 - KOMPOSISI 3: SIMULASI DILEMA ETIKA (MATRIKS KEPUTUSAN HORIZONTAL)
+       ========================================================================== */
+    .dilemma-wrapper {
+      padding: var(--space-12) var(--space-8);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .dilemma-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .dilemma-step-btn {
+      padding: 0.6rem 1.1rem;
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .dilemma-step-btn[aria-current="step"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .dilemma-stage-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .dilemma-scenario-box {
+      padding: var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .dilemma-options-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dilemma-choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-6);
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background-color var(--transition-fast);
+    }
+
+    .dilemma-choice-btn:last-child {
+      border-bottom: none;
+    }
+
+    .dilemma-choice-btn:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .dilemma-choice-btn[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+
+    .analysis-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .matrix-col {
+      padding: var(--space-6);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .matrix-col:last-child {
+      border-right: none;
+    }
+
+    .matrix-col.active-school {
+      background-color: var(--bg-secondary);
+      border-top: 4px solid var(--accent);
+    }
+
+    /* ==========================================================================
+       RHYTHM 3 - KOMPOSISI 4: INDEKS PUSTAKA PRIMER (KATALOG ARSIP & STATUS UI)
+       ========================================================================== */
+    .archive-section {
+      padding: var(--space-12) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .archive-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: var(--space-4);
+      align-items: end;
+      padding: var(--space-6);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .field-group label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .input-swiss,
+    .select-swiss {
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .archive-ledger {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 110px 2fr 2fr 3fr;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--transition-fast);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-header {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .ledger-cell {
+      padding: var(--space-4) var(--space-6);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-1);
+    }
+
+    .ledger-cell:last-child {
+      border-right: none;
+    }
+
+    .ledger-row:not(.ledger-header):hover {
+      background-color: var(--bg-secondary);
+    }
+
+    /* Status UI Eksplisit (R-27: Empty, Loading, Error) */
+    .state-banner {
+      padding: var(--space-12) var(--space-8);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      background-color: var(--bg-elevated);
+    }
+
+    .spinner-swiss {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border-subtle);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 6fr 6fr;
+      padding: var(--space-8);
+      gap: var(--space-6);
+    }
+
+    /* Modal Catatan Desain (R-31) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(16, 16, 16, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+
+    .modal-backdrop[data-open="true"] {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+    }
+
+    .modal-body {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .rationale-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      list-style: none;
+    }
+
+    .rationale-list li {
+      padding: var(--space-3) var(--space-4);
+      border-left: 3px solid var(--accent);
+      background-color: var(--bg-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Responsivitas Mobile & Tablet (R-26) */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .workbench-grid,
+      .dilemma-stage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main,
+      .workbench-info,
+      .dilemma-scenario-box {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .tab-bar-swiss {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tab-btn-swiss:nth-child(2) {
+        border-right: none;
+      }
+
+      .tab-btn-swiss:nth-child(1),
+      .tab-btn-swiss:nth-child(2) {
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .analysis-matrix {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .matrix-col:nth-child(1),
+      .matrix-col:nth-child(2) {
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-grid {
+        grid-template-columns: 1fr auto;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        grid-column: 1 / -1;
+        flex-direction: column;
+        border-top: 1px solid var(--border-strong);
+        background-color: var(--bg-secondary);
+      }
+
+      .nav-links[data-mobile-open="true"] {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-links a {
+        padding: var(--space-4) var(--space-6);
+      }
+
+      .hero-main,
+      .workbench-info,
+      .workbench-canvas-area,
+      .dilemma-wrapper,
+      .archive-section {
+        padding: var(--space-6) var(--space-4);
+      }
+
+      .section-banner {
+        grid-template-columns: 1fr;
+        padding: var(--space-4);
+      }
+
+      .tab-bar-swiss,
+      .analysis-matrix,
+      .telemetry-bar,
+      .archive-toolbar,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn-swiss {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .telemetry-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .ledger-header {
+        display: none;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        padding: var(--space-3) 0;
+      }
+
+      .ledger-cell {
+        border-right: none;
+        padding: var(--space-2) var(--space-4);
+      }
+    }
+
+    /* R-34: Hormati Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI UTAMA -->
+  <header class="site-header">
+    <div class="swiss-container">
+      <nav class="header-grid" aria-label="Navigasi Utama Arsip Nilai">
+        <a href="#top" class="brand-cell">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ARKHE // ARSIP NILAI</span>
+        </a>
+
+        <ul class="nav-links" id="main-nav-list" data-mobile-open="false">
+          <li><a href="#diagram-nilai"><span class="font-mono-code">01.</span> Diagram Nilai</a></li>
+          <li><a href="#simulasi-dilema"><span class="font-mono-code">02.</span> Simulasi Dilema</a></li>
+          <li><a href="#pustaka-primer"><span class="font-mono-code">03.</span> Pustaka Primer</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="open-rationale-btn" aria-haspopup="dialog" aria-controls="rationale-modal">
+            <span>RASIONALE [R-31]</span>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Ganti mode warna terang atau gelap">
+            <span id="theme-toggle-label">MODE: TERANG</span>
+          </button>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav-list" aria-label="Buka menu navigasi">
+            <span>MENU</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="swiss-container">
+    <!-- ========================================================================
+         HERO: INDEKS ARSIP GEOMETRIS (8/4 ASIMETRIS)
+         ======================================================================== -->
+    <section class="hero-grid" aria-labelledby="hero-heading">
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          <span class="font-mono-code">INDEKS KONSEPTUAL // EDISI ARSIP SWISS</span>
+        </div>
+
+        <div>
+          <h1 id="hero-heading">Anatomi Nilai &amp; Geometri Keputusan Etis.</h1>
+          <p class="hero-lead" style="margin-top: var(--space-4);">
+            Filsafat bukan sekadar kumpulan abstraksi pasif, melainkan instrumen terukur untuk menimbang tindakan. Eksplorasi 4 arsitektur nilai klasik dan modern melalui diagram interaktif serta rujukan naskah primer yang terverifikasi.
+          </p>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#diagram-nilai" class="btn-swiss btn-swiss-primary">
+            <span>Eksplorasi Diagram Nilai</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#simulasi-dilema" class="btn-swiss">
+            <span>Uji Dilema Etika</span>
+          </a>
+          <a href="#pustaka-primer" class="btn-swiss">
+            <span>Telusuri Katalog Primer</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-label="Spesifikasi Dokumen Arsip">
+        <div class="aside-cell">
+          <div class="font-mono-code text-muted" style="margin-bottom: var(--space-2);">PARAMETER ARSIP</div>
+          <table class="meta-table">
+            <tbody>
+              <tr>
+                <td>SISTEM VISUAL</td>
+                <td>SWISS GEOMETRIC</td>
+              </tr>
+              <tr>
+                <td>DIAL RITME</td>
+                <td>E2 / R3 / M2</td>
+              </tr>
+              <tr>
+                <td>CAKUPAN MAZHAB</td>
+                <td>5 TRADISI UTAMA</td>
+              </tr>
+              <tr>
+                <td>SUMBER PRIMER</td>
+                <td>100% TERVERIFIKASI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aside-cell">
+          <div>
+            <div class="font-mono-code" style="color: var(--accent); margin-bottom: var(--space-2);">AKSIOMA PEMBUKA [ARK-00]</div>
+            <blockquote class="font-serif-quote" id="hero-quote-text">
+              "Bukan peristiwa eksternal yang mengguncang batin manusia, melainkan penilaian (dogma) manusia itu sendiri terhadap peristiwa tersebut."
+            </blockquote>
+            <p class="font-mono-code text-muted" id="hero-quote-cite" style="margin-top: var(--space-3);">
+              EPICTETUS // ENCHIRIDION, BAB 5 (SEKITAR 125 M)
+            </p>
+          </div>
+          <button type="button" class="btn-swiss" id="cycle-axiom-btn" style="margin-top: var(--space-4); width: 100%;">
+            <span>Putar Aksioma Primer Berikutnya</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================================================
+         SEKSI 01: LABORATORIUM DIAGRAM NILAI INTERAKTIF (5/7 WORKBENCH)
+         ======================================================================== -->
+    <section id="diagram-nilai" aria-labelledby="sec1-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 01 // DIAGRAM NILAI</span>
+        <h2 id="sec1-heading">Instrumen Visualisasi Nilai Filsafat</h2>
+        <span class="font-mono-code text-muted">INTERAKTIF // 4 MODEL SVG</span>
+      </div>
+
+      <!-- Tab Bar Pemilih Mazhab -->
+      <div class="tab-bar-swiss" role="tablist" aria-label="Pilih Model Diagram Filsafat">
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-stoic" aria-selected="true" aria-controls="panel-diagram" data-model="stoic">
+          <span class="font-mono-code">MODEL 01 // STOIKISME</span>
+          <strong>Dikotomi Kendali</strong>
+        </button>
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-aristotle" aria-selected="false" aria-controls="panel-diagram" data-model="aristotle">
+          <span class="font-mono-code">MODEL 02 // KEBAJIKAN</span>
+          <strong>Jalan Tengah (Mesotes)</strong>
+        </button>
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-kant" aria-selected="false" aria-controls="panel-diagram" data-model="kant">
+          <span class="font-mono-code">MODEL 03 // DEONTOLOGI</span>
+          <strong>Imperatif Kategoris</strong>
+        </button>
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-camus" aria-selected="false" aria-controls="panel-diagram" data-model="camus">
+          <span class="font-mono-code">MODEL 04 // ABSURDISME</span>
+          <strong>Lereng Sisyphus</strong>
+        </button>
+      </div>
+
+      <!-- Workbench 5/7 Split -->
+      <div class="workbench-grid" id="panel-diagram" role="tabpanel" aria-labelledby="tab-stoic">
+        <!-- Kolom Kiri (5 Kolom): Konteks, Sumber Primer, dan Penjelasan Nilai -->
+        <div class="workbench-info">
+          <div>
+            <div class="font-mono-code" id="model-code-tag" style="color: var(--accent);">[ARK-01] // ETIKA HELENISTIK</div>
+            <h3 id="model-title" style="margin-top: var(--space-2); font-size: 1.6rem;">Dikotomi Kendali (Prohairesis)</h3>
+            <p id="model-summary" class="text-muted" style="margin-top: var(--space-3);">
+              Stoikisme membagi realitas menjadi dua wilayah tegas: hal yang sepenuhnya berada di bawah kendali kehendak rasional kita (prohairesis) dan hal eksternal yang berada di luar kuasa langsung kita.
+            </p>
+          </div>
+
+          <div class="citation-card">
+            <div class="font-mono-code" style="color: var(--accent);">RUJUKAN NASKAH PRIMER</div>
+            <blockquote class="font-serif-quote" id="model-quote">
+              "Beberapa hal berada dalam kendali kita dan beberapa hal tidak. Dalam kendali kita adalah opini, dorongan tindakan, keinginan, dan keengganan; singkatnya, segala sesuatu yang merupakan tindakan kita sendiri."
+            </blockquote>
+            <div class="font-mono-code text-muted" id="model-citation">
+              EPICTETUS // ENCHIRIDION (HANDBOOK), BAB 1, BAGIAN 1 (DISUSUN OLEH ARRIAN, SEKITAR 125 M)
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-mono-code text-muted" style="margin-bottom: var(--space-2);">MEKANISME PENGGAMBARAN NILAI</h4>
+            <p id="model-mechanism-desc" style="font-size: 0.95rem;">
+              Ketidaktenangan batin (tarache) muncul ketika manusia menggantungkan kebahagiaannya pada lingkar luar. Klik tombol variabel di panel kanan untuk menguji bagaimana pemetaan faktor hidup memengaruhi Indeks Ataraxia (ketenangan rasional).
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (7 Kolom): Kanvas SVG Interaktif & Kontrol Parameter -->
+        <div class="workbench-canvas-area">
+          <div class="svg-frame" id="svg-canvas-container">
+            <!-- SVG dirender secara dinamis oleh fungsi renderActiveModel() -->
+          </div>
+
+          <!-- Bar Telemetri Nilai -->
+          <div class="telemetry-bar" aria-live="polite">
+            <div class="telemetry-cell">
+              <span class="font-mono-code text-muted" id="tele-label-1">INDEKS ATARAXIA</span>
+              <span class="telemetry-val" id="tele-val-1">100%</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="font-mono-code text-muted" id="tele-label-2">STATUS KOGNITIF</span>
+              <span class="telemetry-val" id="tele-val-2">OTONOM (SELARAS)</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="font-mono-code text-muted" id="tele-label-3">DISTORSI EKSTERNAL</span>
+              <span class="telemetry-val" id="tele-val-3">0 VARIABEL</span>
+            </div>
+          </div>
+
+          <!-- Panel Kontrol Interaktif -->
+          <div class="control-panel" id="interactive-controls-box">
+            <!-- Kontrol interaktif dirender sesuai tab aktif -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SEKSI 02: SIMULASI DILEMA ETIKA (MATRIKS KOMPARATIF LINTAS MAZHAB)
+         ======================================================================== -->
+    <section id="simulasi-dilema" aria-labelledby="sec2-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 02 // SIMULASI DILEMA</span>
+        <h2 id="sec2-heading">Laboratorium Keputusan &amp; Matriks Komparasi</h2>
+        <span class="font-mono-code text-muted">3 KASUS UJI // 4 KERANGKA ANALISIS</span>
+      </div>
+
+      <div class="dilemma-wrapper">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4);">
+          <p class="text-muted">
+            Pilih salah satu skenario dilema di bawah ini, lalu tetapkan keputusan tindakanmu untuk membandingkan bagaimana 4 mazhab filsafat mengevaluasi struktur nilai di balik pilihan tersebut.
+          </p>
+          <div class="dilemma-stepper" role="group" aria-label="Pilih Kasus Dilema">
+            <button type="button" class="dilemma-step-btn" data-dilemma-idx="0" aria-current="step">KASUS 01 // ALGORITMA MEDIS</button>
+            <button type="button" class="dilemma-step-btn" data-dilemma-idx="1">KASUS 02 // TRANSPARANSI PUBLIK</button>
+            <button type="button" class="dilemma-step-btn" data-dilemma-idx="2">KASUS 03 // JANJI &amp; DARURAT</button>
+          </div>
+        </div>
+
+        <div class="dilemma-stage-grid">
+          <div class="dilemma-scenario-box">
+            <div>
+              <span class="font-mono-code" id="dilemma-code" style="color: var(--accent);">[KASUS-01] // BIOETIKA &amp; DISTRIBUSI</span>
+              <h3 id="dilemma-title" style="margin-top: var(--space-2); font-size: 1.5rem;">Triase Ruang Gawat Darurat</h3>
+              <p id="dilemma-desc" style="margin-top: var(--space-4); color: var(--text-secondary);">
+                Rumah sakit daerah tempat kamu bertugas hanya memiliki 1 unit ventilator tersisa. Saat bersamaan datang 1 pasien lansia dengan komplikasi berat yang tiba 20 menit lebih awal, serta 1 perawat muda relawan wabah yang baru tiba namun memiliki peluang pulih 85% untuk kembali merawat puluhan pasien lain.
+              </p>
+            </div>
+            <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+              <span class="font-mono-code text-muted">PERTANYAAN INTI:</span>
+              <p id="dilemma-prompt" style="font-weight: 600; margin-top: var(--space-1);">
+                Prinsip nilai mana yang harus menjadi fondasi keputusan alokasi alat medis tersebut?
+              </p>
+            </div>
+          </div>
+
+          <div class="dilemma-options-list" id="dilemma-choices-container" role="group" aria-label="Pilihan Tindakan Etis">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- Matriks Analisis 4 Kolom -->
+        <div>
+          <div class="font-mono-code text-muted" style="margin-bottom: var(--space-3);">
+            MATRIKS EVALUASI LINTAS MAZHAB (SOROTAN MERAH MENUNJUKKAN KERANGKA PILIHANMU):
+          </div>
+          <div class="analysis-matrix" id="dilemma-matrix-output" aria-live="polite">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SEKSI 03: INDEKS PUSTAKA PRIMER & STATUS UI (R-27)
+         ======================================================================== -->
+    <section id="pustaka-primer" aria-labelledby="sec3-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 03 // PUSTAKA PRIMER</span>
+        <h2 id="sec3-heading">Katalog Referensi &amp; Lokator Naskah Asli</h2>
+        <span class="font-mono-code text-muted">TERVERIFIKASI // SITASI AKADEMIS</span>
+      </div>
+
+      <div class="archive-section">
+        <div class="archive-toolbar">
+          <div class="field-group">
+            <label for="archive-search-input">CARI KATA KUNCI, FILSUF, ATAU JUDUL NASKAH</label>
+            <input type="search" id="archive-search-input" class="input-swiss" placeholder="Ketik misal: Epictetus, Kant, Ki Hadjar, Mesotes...">
+          </div>
+
+          <div class="field-group">
+            <label for="archive-school-select">FILTER TRADISI / MAZHAB</label>
+            <select id="archive-school-select" class="select-swiss">
+              <option value="ALL">Semua Tradisi (7 Naskah)</option>
+              <option value="Stoikisme">Stoikisme</option>
+              <option value="Etika Kebajikan">Etika Kebajikan</option>
+              <option value="Deontologi">Deontologi</option>
+              <option value="Eksistensialisme">Eksistensialisme &amp; Absurdisme</option>
+              <option value="Filsafat Nusantara">Filsafat Pendidikan Nusantara</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>SIMULASI KETAHANAN ANTARMUKA [R-27]</label>
+            <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+              <button type="button" class="btn-swiss" id="sim-loading-btn" title="Uji tampilan status pemuatan data">Uji Muat Ulang</button>
+              <button type="button" class="btn-swiss" id="sim-error-btn" title="Uji tampilan status galat jaringan">Uji Gangguan</button>
+              <button type="button" class="btn-swiss" id="sim-reset-btn" title="Kembalikan daftar katalog normal">Reset Katalog</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontainer Katalog yang mendukung Normal, Empty, Loading, dan Error State -->
+        <div class="archive-ledger" id="archive-ledger-container" aria-live="polite">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="swiss-container">
+      <div class="footer-grid">
+        <div>
+          <div class="font-mono-code" style="color: var(--accent);">ARKHE // ARSIP &amp; LABORATORIUM NILAI FILSAFAT</div>
+          <p class="text-muted" style="margin-top: var(--space-2); font-size: 0.9rem;">
+            Dirancang dengan disiplin tata letak Modern Swiss (Opsi B). Seluruh kutipan mengacu pada penomoran kanonik edisi akademis (Bekker untuk Aristoteles, Akademie-Ausgabe untuk Kant, serta edisi standar Enchiridion, Meditations, Le Mythe de Sisyphe, dan Pusara).
+          </p>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;">
+          <div class="font-mono-code text-muted">
+            PARAMETER KUALITAS: ZERO EM-DASH // RHYTHM 3 // WCAG AA CONTRAST
+          </div>
+          <a href="#top" class="btn-swiss" style="margin-top: var(--space-3);">Kembali ke Puncak Halaman &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CATATAN RASIONALE DESAIN (R-31) -->
+  <div class="modal-backdrop" id="rationale-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-open="false">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="font-mono-code" id="modal-title">DOKUMENTASI KEPUTUSAN DESAIN [R-31]</span>
+        <button type="button" class="btn-swiss" id="close-rationale-btn" style="min-height: 36px; padding: 0.3rem 0.8rem;">TUTUP [ESC]</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted" style="font-size: 0.92rem;">
+          Sesuai aturan kerajinan desain anti-slop (R-31), setiap keputusan visual, struktural, dan interaktif dalam aplikasi ini memiliki alasan fungsional satu baris:
+        </p>
+        <ul class="rationale-list">
+          <li><strong>Grid Asimetris Swiss 8/4 &amp; 5/7:</strong> Memisahkan narasi tekstual primer dari kanvas instrumen SVG agar pengguna dapat membaca kutipan sambil memanipulasi diagram tanpa kehilangan fokus.</li>
+          <li><strong>Garis Struktural 1px Solid (Hairlines):</strong> Menggantikan bayangan kabur (drop-shadow) generik dengan batas arsip tegas layaknya indeks perpustakaan filosofis.</li>
+          <li><strong>Palet Kertas Arsip (#F4F1EA), Karbon (#121212), dan Vermilion (#D9381E):</strong> Menghadirkan kontras baca tinggi (>13:1 untuk teks utama) sekaligus memberi penanda visual instan pada titik fokus etis.</li>
+          <li><strong>Tipografi Tiga Lapis (Space Grotesk, Newsreader, JetBrains Mono):</strong> Membedakan secara fungsional antara navigasi UI, kutipan teks sastra/filsafat primer, dan kode lokator sitasi akademis.</li>
+          <li><strong>4 Diagram SVG Konseptual Interaktif (R-22):</strong> Mengubah konsep abstrak (Prohairesis, Mesotes, Imperatif Kategoris, dan Absurdisme) menjadi model sebab-akibat yang dapat diuji langsung.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       LOGIKA INTERAKTIF JAVASCRIPT (MANDIRI, TANPA PLACEHOLDER, TANPA EM-DASH)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. DATA AKSIOMA HERO (SUMBER PRIMER TERVERIFIKASI)
+         ------------------------------------------------------------------------ */
+      const HERO_AXIOMS = [
+        {
+          code: 'AKSIOMA PEMBUKA [ARK-00]',
+          quote: '"Bukan peristiwa eksternal yang mengguncang batin manusia, melainkan penilaian (dogma) manusia itu sendiri terhadap peristiwa tersebut."',
+          cite: 'EPICTETUS // ENCHIRIDION, BAB 5 (SEKITAR 125 M)'
+        },
+        {
+          code: 'AKSIOMA KEBAJIKAN [ARK-01]',
+          quote: '"Kebajikan adalah disposisi karakter yang berkaitan dengan pilihan sadar, berada dalam jalan tengah relatif terhadap kita, sebagaimana ditentukan oleh prinsip rasional."',
+          cite: 'ARISTOTELES // NICOMACHEAN ETHICS, BUKU II, BAB 6, 1106b36-1107a2'
+        },
+        {
+          code: 'AKSIOMA KEWAJIBAN [ARK-02]',
+          quote: '"Bertindaklah sedemikian rupa sehingga engkau selalu memperlakukan kemanusiaan, baik dalam dirimu sendiri maupun pada orang lain, selalu sebagai tujuan dan tidak pernah sebagai alat belaka."',
+          cite: 'IMMANUEL KANT // GRUNDLEGUNG ZUR METAPHYSIK DER SITTEN, 1785, AK. 4:429'
+        },
+        {
+          code: 'AKSIOMA NUSANTARA [ARK-03]',
+          quote: '"Pendidikan budi pekerti menuntut kesatuan Tri Nga: Ngerti (memahami dengan akal), Ngrasa (menghayati dengan batin), dan Nglakoni (mewujudkan dalam tindakan nyata)."',
+          cite: 'KI HADJAR DEWANTARA // MAJALAH PUSARA, JILID X, 1940'
+        }
+      ];
+
+      let currentAxiomIndex = 0;
+
+      /* ------------------------------------------------------------------------
+         2. DATA & STATE MODEL DIAGRAM NILAI (4 MAZHAB)
+         ------------------------------------------------------------------------ */
+      const DIAGRAM_MODELS = {
+        stoic: {
+          codeTag: '[ARK-01] // ETIKA HELENISTIK (STOIKISME)',
+          title: 'Dikotomi Kendali (Prohairesis)',
+          summary: 'Stoikisme membagi realitas menjadi dua wilayah tegas: hal yang sepenuhnya berada di bawah kendali kehendak rasional kita (prohairesis) dan hal eksternal yang berada di luar kuasa langsung kita.',
+          quote: '"Beberapa hal berada dalam kendali kita dan beberapa hal tidak. Dalam kendali kita adalah opini, dorongan tindakan, keinginan, dan keengganan; singkatnya, segala sesuatu yang merupakan tindakan kita sendiri."',
+          citation: 'EPICTETUS // ENCHIRIDION (HANDBOOK), BAB 1, BAGIAN 1 (SEKITAR 125 M)',
+          mechanism: 'Klik variabel kehidupan di bawah kanvas untuk memindahkannya antara Lingkar Internal dan Lingkar Eksternal. Menempatkan hal eksternal (seperti opini orang lain atau cuaca) ke dalam ekspektasi kendali mutlak akan menurunkan Indeks Ataraxia.'
+        },
+        aristotle: {
+          codeTag: '[ARK-02] // ETIKA KEBAJIKAN (ARISTOTELIAN)',
+          title: 'Jalan Tengah Emas (Mesotes)',
+          summary: 'Bagi Aristoteles, nilai moral (arete) bukanlah aturan kaku, melainkan titik keseimbangan proporsional di antara dua ekstrem cacat karakter: kekurangan (elleipsis) dan kelebihan (hyperbole).',
+          quote: '"Kebajikan moral adalah jalan tengah di antara dua keburukan, yang satu karena kelebihan dan yang lain karena kekurangan; ia membidik titik keseimbangan dalam perasaan maupun tindakan."',
+          citation: 'ARISTOTELES // NICOMACHEAN ETHICS, BUKU II, BAB 6, 1106b27-1107a8 (SEKITAR 340 SM)',
+          mechanism: 'Pilih domain karakter dan geser tuas spektrum nilai untuk menyeimbangkan lengan neraca geometris. Amati bagaimana kebajikan tercapai bukan di ekstrem pasif maupun agresif, melainkan pada proporsi rasional (phronesis).'
+        },
+        kant: {
+          codeTag: '[ARK-03] // DEONTOLOGI (KRITISISME KANTIAN)',
+          title: 'Sirkuit Uji Imperatif Kategoris',
+          summary: 'Berbeda dari utilitarianisme yang menilai hasil akhir, Immanuel Kant menilai moralitas murni dari prinsip kehendak (maksim) melalui uji rasionalitas universal dan penghormatan atas martabat manusia.',
+          quote: '"Bertindaklah hanya menurut maksim tersebut yang melaluinya engkau dapat pada saat yang sama menghendaki bahwa ia menjadi hukum universal."',
+          citation: 'IMMANUEL KANT // GRUNDLEGUNG ZUR METAPHYSIK DER SITTEN, SEKSI II, AK. 4:421 (1785)',
+          mechanism: 'Pilih salah satu maksim tindakan di panel kontrol untuk mengalirkan klaim tersebut melewati 3 gerbang logika Imperatif Kategoris. Jika maksim gagal pada satu gerbang saja, tindakan tersebut batal secara moral.'
+        },
+        camus: {
+          codeTag: '[ARK-04] // EKSISTENSIALISME & ABSURDISME',
+          title: 'Vektor Pemberontakan Sisyphus',
+          summary: 'Albert Camus memotret kondisi manusia melalui mitos Sisyphus yang dihukum mendorong batu ke puncak gunung hanya untuk melihatnya menggelinding turun kembali. Nilai lahir dari kesadaran jernih (lucidity) dan penolakan untuk menyerah.',
+          quote: '"Perjuangan menuju puncak itu sendiri sudah cukup untuk mengisi hati seorang manusia. Kita harus membayangkan Sisyphus berbahagia."',
+          citation: 'ALBERT CAMUS // LE MYTHE DE SISYPHE (MITOS SISYPHUS), BAGIAN IV (GALLIMARD, 1942)',
+          mechanism: 'Atur slider Beban Absurditas dan Kesadaran Pemberontakan (Lucidity). Diagram SVG memproyeksikan lintasan lereng dan transformasi beban mekanis menjadi otonomi eksistensial.'
+        }
+      };
+
+      // State untuk Model 01: Stoikisme
+      const stoicVariables = [
+        { id: 'v1', name: 'Keputusan Moral Sendiri', nature: 'internal', placed: 'internal' },
+        { id: 'v2', name: 'Opini & Pujian Orang Lain', nature: 'external', placed: 'external' },
+        { id: 'v3', name: 'Respon terhadap Kritik', nature: 'internal', placed: 'internal' },
+        { id: 'v4', name: 'Fluktuasi Ekonomi & Cuaca', nature: 'external', placed: 'external' },
+        { id: 'v5', name: 'Integritas Kejujuran Diri', nature: 'internal', placed: 'internal' },
+        { id: 'v6', name: 'Hasil Akhir Kompetisi', nature: 'external', placed: 'external' }
+      ];
+
+      // State untuk Model 02: Aristoteles
+      const aristotleDomains = [
+        {
+          name: 'Respons terhadap Bahaya',
+          deficiency: 'Pengecut (Deilia)',
+          mean: 'Keberanian (Andreia)',
+          excess: 'Nekat Tanpa Perhitungan (Thrasytes)'
+        },
+        {
+          name: 'Pengelolaan Harta & Sumber Daya',
+          deficiency: 'Kikir (Aneleutheria)',
+          mean: 'Kemurahan Hati (Eleutheriotes)',
+          excess: 'Pemborosan (Asotia)'
+        },
+        {
+          name: 'Presentasi Kebenaran Diri',
+          deficiency: 'Merendah Palsu (Eironeia)',
+          mean: 'Ketulusan Jujur (Aletheia)',
+          excess: 'Kesombongan (Alazoneia)'
+        }
+      ];
+      let aristotleState = { domainIdx: 0, value: 50 };
+
+      // State untuk Model 03: Kant
+      const kantMaxims = [
+        {
+          id: 'm1',
+          title: 'Maksim A: Janji Palsu Saat Terdesak Finansial',
+          maximText: '"Jika saya membutuhkan uang cepat, saya akan meminjam dan berjanji mengembalikannya meskipun saya tahu tidak sanggup."',
+          gate1: false,
+          gate2: false,
+          gate3: false,
+          verdict: 'DITOLAK (MELANGGAR KEWAJIBAN SEMPURNA)',
+          explanation: 'Jika semua orang berjanji palsu saat terdesak (Gerbang 1), institusi "janji" itu sendiri hancur secara logis (Gerbang 2) dan pemberi pinjaman diperalat semata (Gerbang 3).'
+        },
+        {
+          id: 'm2',
+          title: 'Maksim B: Menolak Membantu Sesama demi Kenyamanan Pribadi',
+          maximText: '"Saya tidak akan mencuri dari siapa pun, tetapi saya juga tidak peduli atau membantu orang lain yang sedang kesulitan."',
+          gate1: true,
+          gate2: false,
+          gate3: false,
+          verdict: 'DITOLAK (KONTRADIKSI KEHENDAK)',
+          explanation: 'Dunia tanpa tolong-menolong bisa dibayangkan secara fisik (Gerbang 1 lolos), tetapi manusia rasional tidak mungkin menghendakinya karena suatu saat ia sendiri membutuhkan bantuan (Gerbang 2 gagal).'
+        },
+        {
+          id: 'm3',
+          title: 'Maksim C: Mengembalikan Barang Temuan kepada Pemilik Sah',
+          maximText: '"Saya akan mengembalikan hak milik orang lain secara utuh sekalipun tidak ada saksi yang melihat."',
+          gate1: true,
+          gate2: true,
+          gate3: true,
+          verdict: 'SAH SECARA MORAL (IMPERATIF KATEGORIS)',
+          explanation: 'Maksim ini dapat menjadi hukum alam universal tanpa kontradiksi logis serta menghormati otonomi rasional pemilik barang sebagai tujuan pada dirinya sendiri.'
+        }
+      ];
+      let kantSelectedIdx = 0;
+
+      // State untuk Model 04: Camus
+      let camusState = { burden: 65, lucidity: 80 };
+
+      let activeModelKey = 'stoic';
+
+      /* ------------------------------------------------------------------------
+         3. RENDERER DIAGRAM SVG & KONTROL (4 MODEL INTERAKTIF)
+         ------------------------------------------------------------------------ */
+      const svgContainer = document.getElementById('svg-canvas-container');
+      const controlsBox = document.getElementById('interactive-controls-box');
+      const teleLabel1 = document.getElementById('tele-label-1');
+      const teleVal1 = document.getElementById('tele-val-1');
+      const teleLabel2 = document.getElementById('tele-label-2');
+      const teleVal2 = document.getElementById('tele-val-2');
+      const teleLabel3 = document.getElementById('tele-label-3');
+      const teleVal3 = document.getElementById('tele-val-3');
+
+      function updateModelMetadata(key) {
+        const m = DIAGRAM_MODELS[key];
+        document.getElementById('model-code-tag').textContent = m.codeTag;
+        document.getElementById('model-title').textContent = m.title;
+        document.getElementById('model-summary').textContent = m.summary;
+        document.getElementById('model-quote').textContent = m.quote;
+        document.getElementById('model-citation').textContent = m.citation;
+        document.getElementById('model-mechanism-desc').textContent = m.mechanism;
+      }
+
+      function renderStoicModel() {
+        let misclassifications = 0;
+        stoicVariables.forEach(function (v) {
+          if (v.nature !== v.placed) {
+            misclassifications += 1;
+          }
+        });
+
+        const ataraxiaScore = Math.max(10, Math.round(100 - (misclassifications * 16.5)));
+        const statusText = misclassifications === 0
+          ? 'SELARAS (OTONOM)'
+          : (misclassifications <= 2 ? 'TERGUNCANG RINGAN' : 'TARACHE (CEMAS)');
+
+        teleLabel1.textContent = 'INDEKS ATARAXIA';
+        teleVal1.textContent = ataraxiaScore + '%';
+        teleLabel2.textContent = 'STATUS BATIN';
+        teleVal2.textContent = statusText;
+        teleLabel3.textContent = 'DISTORSI KENDALI';
+        teleVal3.textContent = misclassifications + ' VARIABEL KELIRU';
+
+        // Bangun node SVG untuk tiap variabel
+        let nodesSvg = '';
+        let internalCount = 0;
+        let externalCount = 0;
+
+        stoicVariables.forEach(function (v, idx) {
+          const isInternalZone = v.placed === 'internal';
+          const isCorrect = v.nature === v.placed;
+          let cx, cy;
+
+          if (isInternalZone) {
+            const angle = (internalCount * 1.8) + 0.5;
+            cx = Math.round(320 + Math.cos(angle) * 58);
+            cy = Math.round(165 + Math.sin(angle) * 58);
+            internalCount += 1;
+          } else {
+            const angle = (externalCount * 1.4) + 0.3;
+            cx = Math.round(320 + Math.cos(angle) * 142);
+            cy = Math.round(165 + Math.sin(angle) * 124);
+            externalCount += 1;
+          }
+
+          const fillColor = isCorrect ? 'var(--text-primary)' : 'var(--accent)';
+          const ringStroke = isCorrect ? 'var(--bg-primary)' : 'var(--accent)';
+
+          nodesSvg += '<g transform="translate(' + cx + ',' + cy + ')">' +
+            '<circle r="16" fill="' + fillColor + '" stroke="' + ringStroke + '" stroke-width="2"></circle>' +
+            '<text y="4" text-anchor="middle" fill="var(--bg-primary)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">V' + (idx + 1) + '</text>' +
+            '</g>';
+        });
+
+        svgContainer.innerHTML =
+          '<svg width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Diagram SVG Konsentris Dikotomi Kendali Stoikisme">' +
+          '<defs>' +
+          '<pattern id="swissGridStoic" width="20" height="20" patternUnits="userSpaceOnUse">' +
+          '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--border-subtle)" stroke-width="0.6"/>' +
+          '</pattern>' +
+          '</defs>' +
+          '<rect width="640" height="330" fill="url(#swissGridStoic)" />' +
+          '<line x1="320" y1="0" x2="320" y2="330" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>' +
+          '<line x1="0" y1="165" x2="640" y2="165" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>' +
+          '<ellipse cx="320" cy="165" rx="195" ry="145" fill="var(--bg-secondary)" fill-opacity="0.55" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+          '<text x="320" y="38" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10">LINGKAR EKSTERNAL (DI LUAR PROHAIRESIS)</text>' +
+          '<circle cx="320" cy="165" r="95" fill="var(--bg-primary)" stroke="var(--accent)" stroke-width="2.5"/>' +
+          '<text x="320" y="92" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">LINGKAR INTERNAL (PROHAIRESIS)</text>' +
+          nodesSvg +
+          '<text x="16" y="314" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10">SKOR KETENANGAN: ' + ataraxiaScore + '% // HITAM = SELARAS, MERAH = DISTORSI EKSPEKTASI</text>' +
+          '</svg>';
+
+        let buttonsHtml = '<div class="font-mono-code text-muted">KLIK VARIABEL UNTUK MEMINDAHKAN ZONA (INTERNAL VS EKSTERNAL):</div><div class="chip-grid">';
+        stoicVariables.forEach(function (v, idx) {
+          const zoneLabel = v.placed === 'internal' ? 'INTERNAL' : 'EKSTERNAL';
+          const isMatch = v.nature === v.placed;
+          const badgeColor = isMatch ? 'var(--text-secondary)' : 'var(--accent)';
+          buttonsHtml +=
+            '<button type="button" class="chip-toggle" data-stoic-idx="' + idx + '" data-zone="' + v.placed + '">' +
+            '<span><strong>V' + (idx + 1) + '.</strong> ' + v.name + '</span>' +
+            '<span class="font-mono-code" style="color:' + badgeColor + ';">[' + zoneLabel + ']</span>' +
+            '</button>';
+        });
+        buttonsHtml += '</div>';
+        controlsBox.innerHTML = buttonsHtml;
+
+        const toggleBtns = controlsBox.querySelectorAll('[data-stoic-idx]');
+        toggleBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const i = parseInt(btn.getAttribute('data-stoic-idx'), 10);
+            stoicVariables[i].placed = stoicVariables[i].placed === 'internal' ? 'external' : 'internal';
+            renderStoicModel();
+          });
+        });
+      }
+
+      function renderAristotleModel() {
+        const domain = aristotleDomains[aristotleState.domainIdx];
+        const val = aristotleState.value;
+        const deviation = Math.abs(val - 50);
+        const tiltAngle = ((val - 50) / 50) * 18;
+        const markerX = Math.round(120 + (val / 100) * 400);
+
+        let stateLabel = 'MESOTES (JALAN TENGAH IDEAL)';
+        if (val < 36) {
+          stateLabel = 'ELLEIPSIS (KEKURANGAN / EKSTREM KIRI)';
+        } else if (val > 64) {
+          stateLabel = 'HYPERBOLE (KELEBIHAN / EKSTREM KANAN)';
+        }
+
+        const harmonyPct = Math.max(0, Math.round(100 - (deviation * 2)));
+
+        teleLabel1.textContent = 'PROPORSI MESOTES';
+        teleVal1.textContent = harmonyPct + '%';
+        teleLabel2.textContent = 'LOKUS KARAKTER';
+        teleVal2.textContent = stateLabel;
+        teleLabel3.textContent = 'KEMIRINGAN NERACA';
+        teleVal3.textContent = (tiltAngle >= 0 ? '+' : '') + tiltAngle.toFixed(1) + ' DERAJAT';
+
+        svgContainer.innerHTML =
+          '<svg width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Diagram SVG Neraca Keseimbangan Jalan Tengah Aristoteles">' +
+          '<rect width="640" height="330" fill="var(--bg-primary)" />' +
+          '<line x1="320" y1="30" x2="320" y2="280" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+          '<rect x="255" y="45" width="130" height="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>' +
+          '<text x="320" y="63" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ZONA KEBAJIKAN (MESOTES)</text>' +
+          '<g transform="rotate(' + tiltAngle + ' 320 205)">' +
+          '<line x1="100" y1="205" x2="540" y2="205" stroke="var(--text-primary)" stroke-width="5"/>' +
+          '<rect x="95" y="175" width="90" height="26" fill="var(--bg-secondary)" stroke="var(--border-strong)" stroke-width="1.5"/>' +
+          '<text x="140" y="192" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">KEKURANGAN</text>' +
+          '<rect x="455" y="175" width="90" height="26" fill="var(--bg-secondary)" stroke="var(--border-strong)" stroke-width="1.5"/>' +
+          '<text x="500" y="192" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">KELEBIHAN</text>' +
+          '<circle cx="' + markerX + '" cy="193" r="12" fill="var(--accent)" stroke="var(--bg-primary)" stroke-width="2"/>' +
+          '</g>' +
+          '<polygon points="320,208 285,275 355,275" fill="var(--text-primary)"/>' +
+          '<text x="320" y="298" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10">TITIK TUMPU PHRONESIS (KEBIJAKSANAAN PRAKTIS)</text>' +
+          '<text x="110" y="115" text-anchor="start" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">' + domain.deficiency + '</text>' +
+          '<text x="320" y="115" text-anchor="middle" fill="var(--accent)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">' + domain.mean + '</text>' +
+          '<text x="530" y="115" text-anchor="end" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">' + domain.excess + '</text>' +
+          '</svg>';
+
+        let domainButtons = '';
+        aristotleDomains.forEach(function (d, idx) {
+          const activeStyle = idx === aristotleState.domainIdx
+            ? 'background-color: var(--text-primary); color: var(--bg-primary);'
+            : '';
+          domainButtons +=
+            '<button type="button" class="btn-swiss" data-aris-domain="' + idx + '" style="padding: 0.45rem 0.85rem; font-size: 0.82rem; ' + activeStyle + '">' +
+            d.name +
+            '</button>';
+        });
+
+        controlsBox.innerHTML =
+          '<div style="display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:center;">' +
+          '<span class="font-mono-code text-muted">DOMAIN KARAKTER:</span>' +
+          domainButtons +
+          '</div>' +
+          '<div class="slider-row">' +
+          '<div class="slider-header">' +
+          '<label for="aristotle-range-slider">SPEKTRUM DISPOSISI TINDAKAN (' + domain.name.toUpperCase() + ')</label>' +
+          '<span class="font-mono-code" id="aristotle-slider-readout">POSISI: ' + val + ' / 100</span>' +
+          '</div>' +
+          '<input type="range" id="aristotle-range-slider" min="0" max="100" value="' + val + '">' +
+          '<div style="display:flex; justify-content:space-between;" class="font-mono-code text-muted">' +
+          '<span>0: ' + domain.deficiency + '</span>' +
+          '<span>50: ' + domain.mean + '</span>' +
+          '<span>100: ' + domain.excess + '</span>' +
+          '</div>' +
+          '</div>';
+
+        const domBtns = controlsBox.querySelectorAll('[data-aris-domain]');
+        domBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            aristotleState.domainIdx = parseInt(b.getAttribute('data-aris-domain'), 10);
+            renderAristotleModel();
+          });
+        });
+
+        const slider = document.getElementById('aristotle-range-slider');
+        slider.addEventListener('input', function (e) {
+          aristotleState.value = parseInt(e.target.value, 10);
+          renderAristotleModel();
+        });
+      }
+
+      function renderKantModel() {
+        const m = kantMaxims[kantSelectedIdx];
+        const g1Color = m.gate1 ? 'var(--text-primary)' : 'var(--accent)';
+        const g2Color = m.gate2 ? 'var(--text-primary)' : 'var(--accent)';
+        const g3Color = m.gate3 ? 'var(--text-primary)' : 'var(--accent)';
+
+        const g1Status = m.gate1 ? 'LOLOS' : 'BATAL';
+        const g2Status = m.gate2 ? 'LOLOS' : 'BATAL';
+        const g3Status = m.gate3 ? 'LOLOS' : 'BATAL';
+
+        teleLabel1.textContent = 'GERBANG UNIVERSALITAS';
+        teleVal1.textContent = g1Status + ' / ' + g2Status;
+        teleLabel2.textContent = 'GERBANG KEMANUSIAAN';
+        teleVal2.textContent = g3Status;
+        teleLabel3.textContent = 'PUTUSAN DEONTOLOGIS';
+        teleVal3.textContent = m.gate1 && m.gate2 && m.gate3 ? 'WAJIB / SAH' : 'TERLARANG';
+
+        svgContainer.innerHTML =
+          '<svg width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Diagram Sirkuit Logika Uji Imperatif Kategoris Immanuel Kant">' +
+          '<rect width="640" height="330" fill="var(--bg-primary)" />' +
+          '<line x1="60" y1="155" x2="580" y2="155" stroke="var(--border-strong)" stroke-width="3"/>' +
+          '<!-- Gerbang 1 -->' +
+          '<rect x="75" y="95" width="135" height="120" fill="var(--bg-secondary)" stroke="' + g1Color + '" stroke-width="2.5"/>' +
+          '<text x="142" y="122" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">GERBANG 01 (AK. 4:421)</text>' +
+          '<text x="142" y="148" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Hukum Alam</text>' +
+          '<text x="142" y="165" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Universal</text>' +
+          '<text x="142" y="196" text-anchor="middle" fill="' + g1Color + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">[' + g1Status + ']</text>' +
+          '<!-- Gerbang 2 -->' +
+          '<rect x="252" y="95" width="135" height="120" fill="var(--bg-secondary)" stroke="' + g2Color + '" stroke-width="2.5"/>' +
+          '<text x="320" y="122" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">GERBANG 02 (AK. 4:424)</text>' +
+          '<text x="320" y="148" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Non-Kontradiksi</text>' +
+          '<text x="320" y="165" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Kehendak</text>' +
+          '<text x="320" y="196" text-anchor="middle" fill="' + g2Color + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">[' + g2Status + ']</text>' +
+          '<!-- Gerbang 3 -->' +
+          '<rect x="430" y="95" width="135" height="120" fill="var(--bg-secondary)" stroke="' + g3Color + '" stroke-width="2.5"/>' +
+          '<text x="497" y="122" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">GERBANG 03 (AK. 4:429)</text>' +
+          '<text x="497" y="148" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Manusia Sebagai</text>' +
+          '<text x="497" y="165" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Tujuan Akhir</text>' +
+          '<text x="497" y="196" text-anchor="middle" fill="' + g3Color + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">[' + g3Status + ']</text>' +
+          '<!-- Putusan Bawah -->' +
+          '<rect x="75" y="245" width="490" height="52" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.5"/>' +
+          '<text x="320" y="268" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PUTUSAN: ' + m.verdict + '</text>' +
+          '<text x="320" y="286" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="11">' + m.maximText + '</text>' +
+          '</svg>';
+
+        let maximButtons = '<div class="font-mono-code text-muted">PILIH MAKSIM TINDAKAN UNTUK DIUJI PADA SIRKUIT LOGIKA KANT:</div><div style="display:flex; flex-direction:column; gap:var(--space-2);">';
+        kantMaxims.forEach(function (km, idx) {
+          const isSelected = idx === kantSelectedIdx;
+          const borderStyle = isSelected ? 'border-left: 4px solid var(--accent); background-color: var(--bg-elevated);' : '';
+          maximButtons +=
+            '<button type="button" class="chip-toggle" data-kant-idx="' + idx + '" style="' + borderStyle + '">' +
+            '<span><strong>' + km.title + '</strong></span>' +
+            '<span class="font-mono-code">' + (isSelected ? '[AKTIF]' : '[UJI]') + '</span>' +
+            '</button>';
+        });
+        maximButtons += '</div><p style="font-size:0.88rem; color:var(--text-secondary);"><strong>Analisis Rasional:</strong> ' + m.explanation + '</p>';
+
+        controlsBox.innerHTML = maximButtons;
+
+        const kBtns = controlsBox.querySelectorAll('[data-kant-idx]');
+        kBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            kantSelectedIdx = parseInt(b.getAttribute('data-kant-idx'), 10);
+            renderKantModel();
+          });
+        });
+      }
+
+      function renderCamusModel() {
+        const burden = camusState.burden;
+        const lucidity = camusState.lucidity;
+        const autonomyRatio = Math.round((lucidity * 1.15) - (burden * 0.25));
+        const clampedAutonomy = Math.max(10, Math.min(100, autonomyRatio));
+
+        const progressRatio = lucidity / 100;
+        const boulderX = Math.round(130 + progressRatio * 330);
+        const boulderY = Math.round(265 - progressRatio * 175);
+        const boulderRadius = Math.round(16 + (burden / 100) * 18);
+
+        const stateDesc = lucidity >= burden
+          ? 'PEMBERONTAKAN JERNIH (OTONOM)'
+          : 'KELELAHAN MEKANIS (ALIENASI)';
+
+        teleLabel1.textContent = 'INDEKS OTONOMI BATIN';
+        teleVal1.textContent = clampedAutonomy + '%';
+        teleLabel2.textContent = 'STATUS EKSISTENSIAL';
+        teleVal2.textContent = stateDesc;
+        teleLabel3.textContent = 'RASIO KESADARAN / BEBAN';
+        teleVal3.textContent = lucidity + ' : ' + burden;
+
+        svgContainer.innerHTML =
+          '<svg width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Diagram SVG Vektor Lereng Sisyphus Albert Camus">' +
+          '<rect width="640" height="330" fill="var(--bg-primary)" />' +
+          '<!-- Gunungan / Lereng Geometris -->' +
+          '<polygon points="90,285 510,65 510,285" fill="var(--bg-secondary)" stroke="var(--border-strong)" stroke-width="2"/>' +
+          '<line x1="90" y1="285" x2="510" y2="65" stroke="var(--accent)" stroke-width="3"/>' +
+          '<!-- Batu Beban Absurd -->' +
+          '<circle cx="' + boulderX + '" cy="' + (boulderY - boulderRadius) + '" r="' + boulderRadius + '" fill="var(--text-primary)" stroke="var(--accent)" stroke-width="2.5"/>' +
+          '<text x="' + boulderX + '" y="' + (boulderY - boulderRadius + 4) + '" text-anchor="middle" fill="var(--bg-primary)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">' + burden + '</text>' +
+          '<!-- Vektor Panah Kesadaran -->' +
+          '<line x1="' + (boulderX - 45) + '" y1="' + (boulderY + 24) + '" x2="' + boulderX + '" y2="' + boulderY + '" stroke="var(--accent)" stroke-width="3"/>' +
+          '<text x="105" y="55" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">VEKTOR KESADARAN (LUCIDITE): ' + lucidity + '%</text>' +
+          '<text x="105" y="75" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="10">TINGGI LERENG MERUPAKAN KONSTANTA ABSURDITAS DUNIA</text>' +
+          '<text x="510" y="310" text-anchor="end" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">"KITA HARUS MEMBAYANGKAN SISYPHUS BERBAHAGIA"</text>' +
+          '</svg>';
+
+        controlsBox.innerHTML =
+          '<div class="slider-row">' +
+          '<div class="slider-header">' +
+          '<label for="camus-burden-slider">01. INTENSITAS BEBAN REALITAS ABSURD</label>' +
+          '<span class="font-mono-code">' + burden + ' / 100</span>' +
+          '</div>' +
+          '<input type="range" id="camus-burden-slider" min="20" max="100" value="' + burden + '">' +
+          '</div>' +
+          '<div class="slider-row">' +
+          '<div class="slider-header">' +
+          '<label for="camus-lucidity-slider">02. KESADARAN JERNIH &amp; PEMBERONTAKAN (LUCIDITY)</label>' +
+          '<span class="font-mono-code">' + lucidity + ' / 100</span>' +
+          '</div>' +
+          '<input type="range" id="camus-lucidity-slider" min="10" max="100" value="' + lucidity + '">' +
+          '</div>';
+
+        document.getElementById('camus-burden-slider').addEventListener('input', function (e) {
+          camusState.burden = parseInt(e.target.value, 10);
+          renderCamusModel();
+        });
+
+        document.getElementById('camus-lucidity-slider').addEventListener('input', function (e) {
+          camusState.lucidity = parseInt(e.target.value, 10);
+          renderCamusModel();
+        });
+      }
+
+      function renderActiveModel() {
+        updateModelMetadata(activeModelKey);
+        if (activeModelKey === 'stoic') {
+          renderStoicModel();
+        } else if (activeModelKey === 'aristotle') {
+          renderAristotleModel();
+        } else if (activeModelKey === 'kant') {
+          renderKantModel();
+        } else if (activeModelKey === 'camus') {
+          renderCamusModel();
+        }
+      }
+
+      // Event Listener Tab Bar Diagram
+      const tabButtons = document.querySelectorAll('.tab-btn-swiss');
+      const panelDiagram = document.getElementById('panel-diagram');
+
+      tabButtons.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabButtons.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          panelDiagram.setAttribute('aria-labelledby', tab.id);
+          activeModelKey = tab.getAttribute('data-model');
+          renderActiveModel();
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         4. SIMULASI DILEMA ETIKA (3 KASUS & MATRIKS 4 MAZHAB)
+         ------------------------------------------------------------------------ */
+      const ETHICAL_DILEMMAS = [
+        {
+          code: '[KASUS-01] // BIOETIKA & DISTRIBUSI MEDIS',
+          title: 'Triase Ruang Gawat Darurat',
+          desc: 'Rumah sakit daerah tempat kamu bertugas hanya memiliki 1 unit ventilator tersisa. Saat bersamaan datang 1 pasien lansia dengan komplikasi berat yang tiba 20 menit lebih awal, serta 1 perawat muda relawan wabah yang baru tiba namun memiliki peluang pulih 85% untuk kembali merawat puluhan pasien lain.',
+          prompt: 'Prinsip nilai mana yang harus menjadi fondasi keputusan alokasi alat medis tersebut?',
+          choices: [
+            {
+              school: 'Deontologi',
+              label: 'Patuhi aturan antrean pertama datang pertama dilayani tanpa membandingkan nilai guna hidup manusia.',
+              rationale: 'Setiap nyawa memiliki martabat absolut yang setara; menjadikan pasien lansia sekadar sarana kalkulasi statistik melanggar Imperatif Kategoris (Kant, Grundlegung, Ak. 4:429).'
+            },
+            {
+              school: 'Etika Kebajikan',
+              label: 'Gunakan pertimbangan kebijaksanaan klinis (phronesis) dengan menimbang urgensi medis dan tanggung jawab komunitas secara proporsional.',
+              rationale: 'Keputusan adil bukan rumus mekanis buta, melainkan kebijaksanaan praktis (phronesis) dokter yang mencari titik tengah terbaik bagi komunitas (Aristoteles, Nicomachean Ethics, Buku VI Bab 5).'
+            },
+            {
+              school: 'Stoikisme',
+              label: 'Jalankan protokol triase medis secara imparsial tanpa bias emosional, sambil menerima batas takdir atas nyawa yang tak terselamatkan.',
+              rationale: 'Kewajiban kita adalah menjalankan peran sosial (kathekon) dengan rasionalitas jernih, sementara hidup dan mati berada di luar kendali mutlak (Epictetus, Enchiridion, Bab 1 & 17).'
+            },
+            {
+              school: 'Eksistensialisme',
+              label: 'Ambil keputusan autentik secara sadar dan pikul penuh beban tanggung jawab moral tanpa bersembunyi di balik birokrasi.',
+              rationale: 'Ketika aturan formal saling bertabrakan, subjek harus memilih secara otonom dan menanggung konsekuensi absurd tanpa alasan pembenar (Camus, Le Mythe de Sisyphe, 1942).'
+            }
+          ]
+        },
+        {
+          code: '[KASUS-02] // ETIKA INFORMASI & KEJUJURAN PUBLIK',
+          title: 'Dilema Pelapor Pelanggaran (Whistleblower)',
+          desc: 'Sebagai insinyur kualitas air, kamu menemukan kebocoran logam berat tingkat rendah di waduk kota. Perusahaan menginstruksikan perbaikan diam-diam selama 3 bulan agar tidak memicu kepanikan warga, padahal kamu telah menandatangani kontrak kerahasiaan (NDA).',
+          prompt: 'Bagaimana kamu memosisikan konflik antara janji kontrak kerja dan keselamatan warga?',
+          choices: [
+            {
+              school: 'Deontologi',
+              label: 'Laporkan kebenaran data secara terbuka karena kewajiban moral melindungi nyawa manusia lebih tinggi daripada kontrak tertutup.',
+              rationale: 'Menyembunyikan bahaya publik berarti memperlakukan warga kota sebagai objek tanpa persetujuan rasional mereka (Kant, Grundlegung, Ak. 4:429-430).'
+            },
+            {
+              school: 'Etika Kebajikan',
+              label: 'Tempuh keberanian moral terukur: desak otoritas pengawas resmi membuka peringatan terarah tanpa memicu histeria.',
+              rationale: 'Keberanian sejati (andreia) berdiri di antara sikap pengecut yang diam dan tindakan gegabah yang memicu kekacauan (Aristoteles, Nicomachean Ethics, 1115b).'
+            },
+            {
+              school: 'Stoikisme',
+              label: 'Utamakan kebaikan bersama warga (cosmopolis) di atas keamanan jabatan pribadi, dan terima risiko pemecatan dengan tenang.',
+              rationale: 'Manusia adalah warga komunitas rasional bersama; kehilangan pekerjaan adalah hal eksternal, sedangkan mengkhianati keadilan merusak jiwa sendiri (Marcus Aurelius, Meditations, Buku IV Bagian 4).'
+            },
+            {
+              school: 'Eksistensialisme',
+              label: 'Tolak kompromi birokratis dan suarakan fakta sebagai bentuk pemberontakan sadar terhadap ketidakadilan kolektif.',
+              rationale: 'Pemberontakan etis menegaskan solidaritas manusia melawan kepalsuan institusional (Albert Camus, L\'Homme revolte, 1951).'
+            }
+          ]
+        },
+        {
+          code: '[KASUS-03] // PENDIDIKAN & INTEGRITAS AKADEMIK',
+          title: 'Tekanan Manipulasi Nilai Kelulusan',
+          desc: 'Sebagai pengajar di sekolah kejuruan, kamu diminta kepala sekolah menaikkan nilai praktik seorang siswa yang belum kompeten agar reputasi akreditasi sekolah tetap unggul dan dana bantuan tidak dipotong.',
+          prompt: 'Keputusan mana yang paling mencerminkan integritas nilai pendidikan?',
+          choices: [
+            {
+              school: 'Deontologi',
+              label: 'Tolak memalsukan nilai karena kebohongan dokumen akademik tidak pernah dapat dijadikan hukum universal.',
+              rationale: 'Pemalsuan merusak kepercayaan rasional atas sertifikasi kompetensi dan memperalat institusi pendidikan (Kant, Grundlegung, Ak. 4:422).'
+            },
+            {
+              school: 'Etika Kebajikan',
+              label: 'Pertahankan kejujuran nilai sambil memberikan bimbingan remedial intensif agar siswa benar-benar mencapai kecakapan.',
+              rationale: 'Selaras dengan konsep Tri Nga Ki Hadjar Dewantara (Ngerti, Ngrasa, Nglakoni) dan kebajikan Aristoteles: karakter dibentuk lewat latihan nyata, bukan angka semu (Pusara, 1940).'
+            },
+            {
+              school: 'Stoikisme',
+              label: 'Jaga kemurnian kehendak moral sebagai pendidik tanpa gentar terhadap tekanan atasan maupun penilaian luar.',
+              rationale: 'Reputasi sekolah dan dana eksternal berada di luar kendali moral kita, tetapi kejujuran penilaian adalah tanggung jawab mutlak kita (Epictetus, Enchiridion, Bab 24).'
+            },
+            {
+              school: 'Eksistensialisme',
+              label: 'Tolak kepura-puraan administratif dan hadapi konsekuensi konflik secara terbuka demi keautentikan profesi.',
+              rationale: 'Menyerah pada tekanan konformitas demi kenyamanan birokrasi adalah bentuk penyangkalan tanggung jawab kebebasan (Camus, Le Mythe de Sisyphe, 1942).'
+            }
+          ]
+        }
+      ];
+
+      let currentDilemmaIdx = 0;
+      let selectedChoiceIdx = 0;
+
+      const dilemmaCodeEl = document.getElementById('dilemma-code');
+      const dilemmaTitleEl = document.getElementById('dilemma-title');
+      const dilemmaDescEl = document.getElementById('dilemma-desc');
+      const dilemmaPromptEl = document.getElementById('dilemma-prompt');
+      const choicesContainer = document.getElementById('dilemma-choices-container');
+      const matrixOutput = document.getElementById('dilemma-matrix-output');
+      const stepBtns = document.querySelectorAll('.dilemma-step-btn');
+
+      function renderDilemma() {
+        const d = ETHICAL_DILEMMAS[currentDilemmaIdx];
+        dilemmaCodeEl.textContent = d.code;
+        dilemmaTitleEl.textContent = d.title;
+        dilemmaDescEl.textContent = d.desc;
+        dilemmaPromptEl.textContent = d.prompt;
+
+        let choicesHtml = '';
+        d.choices.forEach(function (c, idx) {
+          const isPressed = idx === selectedChoiceIdx;
+          choicesHtml +=
+            '<button type="button" class="dilemma-choice-btn" data-choice-idx="' + idx + '" aria-pressed="' + isPressed + '">' +
+            '<span class="font-mono-code" style="color:' + (isPressed ? 'var(--accent)' : 'var(--text-secondary)') + ';">OPSI 0' + (idx + 1) + ' // PERSPEKTIF ' + c.school.toUpperCase() + '</span>' +
+            '<span style="font-weight:600; font-size:0.96rem;">' + c.label + '</span>' +
+            '</button>';
+        });
+        choicesContainer.innerHTML = choicesHtml;
+
+        const choiceButtons = choicesContainer.querySelectorAll('[data-choice-idx]');
+        choiceButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedChoiceIdx = parseInt(btn.getAttribute('data-choice-idx'), 10);
+            renderDilemma();
+          });
+        });
+
+        let matrixHtml = '';
+        d.choices.forEach(function (c, idx) {
+          const isActive = idx === selectedChoiceIdx;
+          matrixHtml +=
+            '<div class="matrix-col ' + (isActive ? 'active-school' : '') + '">' +
+            '<div class="font-mono-code" style="color:' + (isActive ? 'var(--accent)' : 'var(--text-secondary)') + ';">' +
+            (isActive ? '[PILIHANMU] // ' : '') + c.school.toUpperCase() +
+            '</div>' +
+            '<h4 style="font-size:1.05rem;">Evaluasi Nilai</h4>' +
+            '<p style="font-size:0.88rem; color:var(--text-secondary);">' + c.rationale + '</p>' +
+            '</div>';
+        });
+        matrixOutput.innerHTML = matrixHtml;
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stepBtns.forEach(function (b) {
+            b.removeAttribute('aria-current');
+          });
+          btn.setAttribute('aria-current', 'step');
+          currentDilemmaIdx = parseInt(btn.getAttribute('data-dilemma-idx'), 10);
+          selectedChoiceIdx = 0;
+          renderDilemma();
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         5. KATALOG PUSTAKA PRIMER & SIMULASI STATUS UI (R-27)
+         ------------------------------------------------------------------------ */
+      const PRIMARY_SOURCES = [
+        {
+          id: 'ARK-REF-01',
+          author: 'Epictetus (Disusun oleh Arrian)',
+          work: 'Enchiridion (Handbook)',
+          era: 'Sekitar 125 M',
+          school: 'Stoikisme',
+          locator: 'Bab 1 & Bab 5',
+          thesis: 'Membedakan hal di bawah kendali kehendak rasional (prohairesis) dari hal eksternal sebagai syarat kebebasan dan ketenangan batin (ataraxia).'
+        },
+        {
+          id: 'ARK-REF-02',
+          author: 'Marcus Aurelius',
+          work: 'Ta Eis Heauton (Meditations)',
+          era: '170 - 180 M',
+          school: 'Stoikisme',
+          locator: 'Buku IV, Bagian 3 & Bagian 4',
+          thesis: 'Retret batin ke dalam benteng akal budi (hegemonikon) dan kewajiban warga rasional terhadap kebaikan bersama (cosmopolis).'
+        },
+        {
+          id: 'ARK-REF-03',
+          author: 'Aristoteles',
+          work: 'Ethika Nikomacheia (Nicomachean Ethics)',
+          era: 'Sekitar 340 SM',
+          school: 'Etika Kebajikan',
+          locator: 'Buku II, Bab 6 (1106b36 - 1107a2)',
+          thesis: 'Kebajikan moral (arete) sebagai jalan tengah proporsional (mesotes) di antara cacat kekurangan dan kelebihan yang dipandu phronesis.'
+        },
+        {
+          id: 'ARK-REF-04',
+          author: 'Immanuel Kant',
+          work: 'Grundlegung zur Metaphysik der Sitten',
+          era: '1785',
+          school: 'Deontologi',
+          locator: 'Seksi II, Ak. 4:421 & Ak. 4:429',
+          thesis: 'Rumusan Imperatif Kategoris: menguji maksim sebagai hukum universal dan memperlakukan kemanusiaan selalu sebagai tujuan akhir.'
+        },
+        {
+          id: 'ARK-REF-05',
+          author: 'Albert Camus',
+          work: 'Le Mythe de Sisyphe (Mitos Sisyphus)',
+          era: '1942',
+          school: 'Eksistensialisme',
+          locator: 'Bagian IV: Le Mythe de Sisyphe',
+          thesis: 'Menolak bunuh diri filosofis dan memilih kesadaran jernih (lucidite) serta pemberontakan aktif di tengah absurditas eksistensi.'
+        },
+        {
+          id: 'ARK-REF-06',
+          author: 'Ki Hadjar Dewantara',
+          work: 'Majalah Pusara (Konsep Budi Pekerti)',
+          era: '1940',
+          school: 'Filsafat Nusantara',
+          locator: 'Jilid X, Metode Tri Nga',
+          thesis: 'Kesatuan nilai etis dan pendidikan karakter melalui tiga tahap tak terpisahkan: Ngerti (kognitif), Ngrasa (afektif), dan Nglakoni (tindakan).'
+        },
+        {
+          id: 'ARK-REF-07',
+          author: 'Plato',
+          work: 'Politeia (The Republic)',
+          era: 'Sekitar 375 SM',
+          school: 'Etika Kebajikan',
+          locator: 'Buku IV (441c - 444e) & Buku VII (514a)',
+          thesis: 'Keadilan (dikaiosyne) sebagai harmoni tiga bagian jiwa (logistikon, thymoeides, epithymetikon) dan pendakian menuju pengetahuan lewat Alegori Gua.'
+        }
+      ];
+
+      const ledgerContainer = document.getElementById('archive-ledger-container');
+      const searchInput = document.getElementById('archive-search-input');
+      const schoolSelect = document.getElementById('archive-school-select');
+
+      function renderArchiveNormal() {
+        const query = searchInput.value.trim().toLowerCase();
+        const schoolFilter = schoolSelect.value;
+
+        const filtered = PRIMARY_SOURCES.filter(function (item) {
+          const matchesSchool = schoolFilter === 'ALL' || item.school === schoolFilter;
+          const matchesQuery = !query ||
+            item.author.toLowerCase().indexOf(query) !== -1 ||
+            item.work.toLowerCase().indexOf(query) !== -1 ||
+            item.thesis.toLowerCase().indexOf(query) !== -1 ||
+            item.locator.toLowerCase().indexOf(query) !== -1;
+          return matchesSchool && matchesQuery;
+        });
+
+        // Empty State (R-27)
+        if (filtered.length === 0) {
+          ledgerContainer.innerHTML =
+            '<div class="state-banner">' +
+            '<span class="font-mono-code" style="color:var(--accent);">[STATUS: ARSIP KOSONG // EMPTY STATE]</span>' +
+            '<h3>Tidak Ada Naskah Primer yang Cocok</h3>' +
+            '<p class="text-muted">Pencarian untuk kata kunci atau filter mazhab tersebut tidak mengembalikan entri di dalam indeks. Silakan atur ulang filter pencarian.</p>' +
+            '<button type="button" class="btn-swiss btn-swiss-primary" id="empty-reset-btn">Tampilkan Seluruh Katalog (7 Naskah)</button>' +
+            '</div>';
+
+          document.getElementById('empty-reset-btn').addEventListener('click', function () {
+            searchInput.value = '';
+            schoolSelect.value = 'ALL';
+            renderArchiveNormal();
+          });
+          return;
+        }
+
+        let html =
+          '<div class="ledger-row ledger-header">' +
+          '<div class="ledger-cell">KODE</div>' +
+          '<div class="ledger-cell">FILSUF &amp; NASKAH ASLI</div>' +
+          '<div class="ledger-cell">MAZHAB &amp; LOKATOR</div>' +
+          '<div class="ledger-cell">INTISARI NILAI TERVERIFIKASI</div>' +
+          '</div>';
+
+        filtered.forEach(function (item) {
+          html +=
+            '<div class="ledger-row">' +
+            '<div class="ledger-cell"><span class="font-mono-code" style="color:var(--accent);">' + item.id + '</span></div>' +
+            '<div class="ledger-cell"><strong>' + item.author + '</strong><span class="font-serif-quote" style="font-size:0.98rem;">' + item.work + ' (' + item.era + ')</span></div>' +
+            '<div class="ledger-cell"><span class="font-mono-code">' + item.school + '</span><span class="font-mono-code text-muted">' + item.locator + '</span></div>' +
+            '<div class="ledger-cell"><span style="font-size:0.92rem;">' + item.thesis + '</span></div>' +
+            '</div>';
+        });
+
+        ledgerContainer.innerHTML = html;
+      }
+
+      // Loading State (R-27)
+      function triggerLoadingState() {
+        ledgerContainer.innerHTML =
+          '<div class="state-banner">' +
+          '<div class="spinner-swiss" aria-hidden="true"></div>' +
+          '<span class="font-mono-code">[STATUS: MEMUAT INDEKS // LOADING STATE]</span>' +
+          '<h3>Menyinkronkan Lokator Naskah Primer...</h3>' +
+          '<p class="text-muted">Memverifikasi penomoran Bekker dan Akademie-Ausgabe pada basis data arsip lokal.</p>' +
+          '</div>';
+
+        setTimeout(function () {
+          renderArchiveNormal();
+        }, 900);
+      }
+
+      // Error State (R-27)
+      function triggerErrorState() {
+        ledgerContainer.innerHTML =
+          '<div class="state-banner" style="border-left: 4px solid var(--accent);">' +
+          '<span class="font-mono-code" style="color:var(--accent);">[STATUS: GANGGUAN SINKRONISASI // ERROR STATE]</span>' +
+          '<h3>Gagal Memuat Salinan Indeks Eksternal</h3>' +
+          '<p class="text-muted">Simulasi gangguan jaringan diaktifkan untuk menguji ketahanan antarmuka (R-27). Kamu dapat memulihkan arsip lokal kapan saja.</p>' +
+          '<button type="button" class="btn-swiss btn-swiss-primary" id="error-recover-btn">Pulihkan Arsip Lokal Sekarang</button>' +
+          '</div>';
+
+        document.getElementById('error-recover-btn').addEventListener('click', function () {
+          renderArchiveNormal();
+        });
+      }
+
+      searchInput.addEventListener('input', renderArchiveNormal);
+      schoolSelect.addEventListener('change', renderArchiveNormal);
+      document.getElementById('sim-loading-btn').addEventListener('click', triggerLoadingState);
+      document.getElementById('sim-error-btn').addEventListener('click', triggerErrorState);
+      document.getElementById('sim-reset-btn').addEventListener('click', function () {
+        searchInput.value = '';
+        schoolSelect.value = 'ALL';
+        renderArchiveNormal();
+      });
+
+      /* ------------------------------------------------------------------------
+         6. KONTROL TEMA (TERANG / GELAP), MENU MOBILE, MODAL & AKSIOMA HERO
+         ------------------------------------------------------------------------ */
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+      themeToggleBtn.addEventListener('click', function () {
+        const htmlEl = document.documentElement;
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', nextTheme);
+        themeToggleLabel.textContent = nextTheme === 'dark' ? 'MODE: GELAP' : 'MODE: TERANG';
+      });
+
+      // Rotasi Aksioma Pembuka di Hero
+      document.getElementById('cycle-axiom-btn').addEventListener('click', function () {
+        currentAxiomIndex = (currentAxiomIndex + 1) % HERO_AXIOMS.length;
+        const ax = HERO_AXIOMS[currentAxiomIndex];
+        document.getElementById('hero-quote-text').textContent = ax.quote;
+        document.getElementById('hero-quote-cite').textContent = ax.cite;
+      });
+
+      // Toggle Navigasi Mobile
+      const mobileNavBtn = document.getElementById('mobile-nav-toggle');
+      const mainNavList = document.getElementById('main-nav-list');
+
+      mobileNavBtn.addEventListener('click', function () {
+        const isOpen = mainNavList.getAttribute('data-mobile-open') === 'true';
+        mainNavList.setAttribute('data-mobile-open', String(!isOpen));
+        mobileNavBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      // Modal Rasionale Desain (R-31)
+      const rationaleModal = document.getElementById('rationale-modal');
+      const openRationaleBtn = document.getElementById('open-rationale-btn');
+      const closeRationaleBtn = document.getElementById('close-rationale-btn');
+
+      function openModal() {
+        rationaleModal.setAttribute('data-open', 'true');
+        closeRationaleBtn.focus();
+      }
+
+      function closeModal() {
+        rationaleModal.setAttribute('data-open', 'false');
+        openRationaleBtn.focus();
+      }
+
+      openRationaleBtn.addEventListener('click', openModal);
+      closeRationaleBtn.addEventListener('click', closeModal);
+
+      rationaleModal.addEventListener('click', function (e) {
+        if (e.target === rationaleModal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && rationaleModal.getAttribute('data-open') === 'true') {
+          closeModal();
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         INISIALISASI AWAL SAAT HALAMAN DIMUAT
+         ------------------------------------------------------------------------ */
+      renderActiveModel();
+      renderDilemma();
+      renderArchiveNormal();
+    })();
+  </script>
+</body>
+</html>

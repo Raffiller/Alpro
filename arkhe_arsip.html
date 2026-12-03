@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARKHE // ARSIP ABSURDISME: TELAAH NILAI &amp; PEMBERONTAKAN</title>
+  <!-- Google Fonts: Space Grotesk (Swiss Display), Plus Jakarta Sans (Prose), IBM Plex Mono (Archival Index & Citations) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       SISTEM TOKEN DESAIN: MODERN SWISS / ARSIP GEOMETRIS (OPSI B)
+       Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
+       Palet Maksimal 3 Warna Inti + 1 Aksen (R-29) & Kontras WCAG AA (R-25)
+       ========================================================================== */
+    :root {
+      --bg-primary: #F4F1EA;
+      --bg-secondary: #EAE5DC;
+      --bg-elevated: #FAF8F3;
+      --text-primary: #121212;
+      --text-secondary: #52504C;
+      --border-strong: #121212;
+      --border-subtle: #B8B3A8;
+      --accent: #D9381E;
+      --accent-hover: #B22811;
+      --accent-soft: rgba(217, 56, 30, 0.10);
+
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #111110;
+      --bg-secondary: #1A1918;
+      --bg-elevated: #22211F;
+      --text-primary: #EAE6DF;
+      --text-secondary: #8E8B82;
+      --border-strong: #EAE6DF;
+      --border-subtle: #3A3834;
+      --accent: #F04E32;
+      --accent-hover: #FF6B52;
+      --accent-soft: rgba(240, 78, 50, 0.15);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color var(--transition-med), color var(--transition-med);
+    }
+
+    /* R-03 & R-39: Aturan Kursor Interaktif dan Fokus Keyboard Terlihat */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="range"]:not(:disabled),
+    input[type="search"]:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Tipografi Swiss & Hierarki */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    }
+
+    h3 {
+      font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+    }
+
+    p {
+      max-width: 65ch;
+      color: var(--text-primary);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-editorial {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    /* Kontainer Grid Arsitektural Swiss */
+    .swiss-container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-strong);
+    }
+
+    @media (max-width: 1380px) {
+      .swiss-container {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* Header & Navigasi Arsip */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+      min-height: 62px;
+    }
+
+    .brand-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 var(--space-6);
+      border-right: 1px solid var(--border-strong);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      min-height: 44px;
+    }
+
+    .logo-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.45rem;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    .nav-links li {
+      display: flex;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      min-height: 44px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
+      min-height: 44px;
+      min-width: 44px;
+      background-color: transparent;
+      color: var(--text-primary);
+      border: none;
+      border-left: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Tombol Swiss Geometris */
+    .btn-swiss {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 0;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-swiss:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .btn-swiss:active {
+      transform: translateY(1px);
+    }
+
+    .btn-swiss-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+
+    .btn-swiss-primary:hover {
+      background-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-swiss[aria-pressed="true"] {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       KOMPOSISI HERO: ASIMETRIS 6/6 DENGAN DIAGRAM PERSAMAAN ABSURD (SVG 1)
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 6fr 6fr;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .hero-left {
+      padding: var(--space-12) var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+      width: fit-content;
+    }
+
+    .hero-kicker-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .hero-right {
+      padding: var(--space-8);
+      background-color: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .svg-frame {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      padding: var(--space-4);
+      position: relative;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .control-box {
+      padding: var(--space-6);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 8px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+
+    .preset-btn {
+      padding: 0.5rem 0.65rem;
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color var(--transition-fast);
+    }
+
+    .preset-btn:hover {
+      background-color: var(--bg-secondary);
+      border-color: var(--accent);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       BANNER SEKSI & LAB 4 TAB DIAGRAM INTERAKTIF (#anatomi-absurd)
+       ========================================================================== */
+    .section-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-8);
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .section-index-badge {
+      padding: 0.25rem 0.65rem;
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .tab-bar-swiss {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .tab-btn-swiss {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
+      padding: var(--space-4) var(--space-6);
+      min-height: 72px;
+      background-color: transparent;
+      border: none;
+      border-right: 1px solid var(--border-strong);
+      text-align: left;
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast);
+    }
+
+    .tab-btn-swiss:last-child {
+      border-right: none;
+    }
+
+    .tab-btn-swiss:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .tab-btn-swiss[aria-selected="true"] {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .tab-btn-swiss[aria-selected="true"] .font-mono-code {
+      color: var(--accent);
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .workbench-info {
+      padding: var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      background-color: var(--bg-primary);
+    }
+
+    .citation-card {
+      padding: var(--space-6);
+      background-color: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .workbench-canvas-area {
+      padding: var(--space-8);
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .telemetry-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .telemetry-cell {
+      padding: var(--space-3) var(--space-4);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: var(--space-2);
+    }
+
+    .chip-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      transition: background-color var(--transition-fast);
+    }
+
+    .chip-toggle:hover {
+      background-color: var(--bg-secondary);
+      border-color: var(--accent);
+    }
+
+    .chip-toggle[aria-pressed="true"] {
+      border-left: 4px solid var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       SEKSI 02: TIGA KONSEKUENSI & ARKETIPE MANUSIA ABSURD (#tiga-konsekuensi)
+       ========================================================================== */
+    .consequences-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .consequence-card {
+      padding: var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+      background-color: var(--bg-primary);
+    }
+
+    .consequence-card:last-child {
+      border-right: none;
+    }
+
+    .archetype-strip {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .archetype-selector-col {
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archetype-btn {
+      padding: var(--space-4) var(--space-6);
+      min-height: 54px;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      transition: background-color var(--transition-fast);
+    }
+
+    .archetype-btn:last-child {
+      border-bottom: none;
+    }
+
+    .archetype-btn:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .archetype-btn[aria-selected="true"] {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .archetype-detail-col {
+      padding: var(--space-8);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    /* ==========================================================================
+       SEKSI 03: MATRIKS KOMPARASI 5 PEMIKIR (#spektrum-pemikir)
+       ========================================================================== */
+    .thinker-section {
+      padding: var(--space-12) var(--space-8);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .dimension-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .thinker-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .thinker-col {
+      padding: var(--space-6);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .thinker-col:last-child {
+      border-right: none;
+    }
+
+    .thinker-col.camus-highlight {
+      background-color: var(--bg-secondary);
+      border-top: 4px solid var(--accent);
+    }
+
+    /* ==========================================================================
+       SEKSI 04: LABORATORIUM KRISIS MAKNA & SIMULASI RESPONS (#simulasi-respons)
+       ========================================================================== */
+    .dilemma-wrapper {
+      padding: var(--space-12) var(--space-8);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .dilemma-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-2);
+    }
+
+    .dilemma-step-btn {
+      padding: 0.65rem 0.9rem;
+      min-height: 48px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .dilemma-step-btn[aria-current="step"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .dilemma-stage-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .dilemma-scenario-box {
+      padding: var(--space-8);
+      border-right: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .dilemma-options-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dilemma-choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-6);
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background-color var(--transition-fast);
+    }
+
+    .dilemma-choice-btn:last-child {
+      border-bottom: none;
+    }
+
+    .dilemma-choice-btn:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .dilemma-choice-btn[aria-pressed="true"] {
+      background-color: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+    }
+
+    .analysis-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .matrix-col {
+      padding: var(--space-6);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .matrix-col:last-child {
+      border-right: none;
+    }
+
+    .matrix-col.active-school {
+      background-color: var(--bg-secondary);
+      border-top: 4px solid var(--accent);
+    }
+
+    /* ==========================================================================
+       SEKSI 05: INDEKS PUSTAKA PRIMER & STATUS UI R-27 (#pustaka-absurd)
+       ========================================================================== */
+    .archive-section {
+      padding: var(--space-12) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .archive-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: var(--space-4);
+      align-items: end;
+      padding: var(--space-6);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .field-group label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .input-swiss,
+    .select-swiss {
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .archive-ledger {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 115px 2fr 2fr 3fr;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--transition-fast);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-header {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .ledger-cell {
+      padding: var(--space-4) var(--space-6);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-1);
+    }
+
+    .ledger-cell:last-child {
+      border-right: none;
+    }
+
+    .ledger-row:not(.ledger-header):hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .state-banner {
+      padding: var(--space-12) var(--space-8);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      background-color: var(--bg-elevated);
+    }
+
+    .spinner-swiss {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border-subtle);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer & Log Rasionalitas Desain (R-31) */
+    .site-footer {
+      border-top: 1px solid var(--border-strong);
+      background-color: var(--bg-secondary);
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 6fr 6fr;
+      padding: var(--space-8);
+      gap: var(--space-8);
+    }
+
+    .rationale-details {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      padding: var(--space-4);
+    }
+
+    .rationale-details summary {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rationale-list {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .rationale-list li {
+      padding: var(--space-2) var(--space-3);
+      border-left: 2px solid var(--accent);
+      background-color: var(--bg-secondary);
+    }
+
+    /* Responsivitas Mobile & Tablet (R-26) */
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .workbench-grid,
+      .archetype-strip,
+      .dilemma-stage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left,
+      .workbench-info,
+      .archetype-selector-col,
+      .dilemma-scenario-box {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .consequences-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .consequence-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .thinker-matrix-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .thinker-col {
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .tab-bar-swiss,
+      .dilemma-stepper,
+      .analysis-matrix {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-grid {
+        grid-template-columns: 1fr auto;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        grid-column: 1 / -1;
+        flex-direction: column;
+        border-top: 1px solid var(--border-strong);
+        background-color: var(--bg-secondary);
+      }
+
+      .nav-links[data-mobile-open="true"] {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-links a {
+        padding: var(--space-4) var(--space-6);
+      }
+
+      .hero-left,
+      .hero-right,
+      .workbench-info,
+      .workbench-canvas-area,
+      .consequence-card,
+      .archetype-detail-col,
+      .thinker-section,
+      .dilemma-wrapper,
+      .archive-section {
+        padding: var(--space-6) var(--space-4);
+      }
+
+      .section-banner {
+        grid-template-columns: 1fr;
+        padding: var(--space-4);
+      }
+
+      .preset-row,
+      .tab-bar-swiss,
+      .archetype-detail-col,
+      .thinker-matrix-grid,
+      .dilemma-stepper,
+      .analysis-matrix,
+      .telemetry-bar,
+      .archive-toolbar,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn-swiss {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .telemetry-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .ledger-header {
+        display: none;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        padding: var(--space-3) 0;
+      }
+
+      .ledger-cell {
+        border-right: none;
+        padding: var(--space-2) var(--space-4);
+      }
+    }
+
+    /* R-39: Hormati Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & NAVIGASI ARSIP (R-24: SEMUA TAUTAN MENUJU SEKSI NYATA)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="swiss-container">
+      <nav class="header-grid" aria-label="Navigasi Utama Arsip Absurdisme">
+        <a href="#top" class="brand-cell">
+          <span class="logo-marker">[LOGO]</span>
+          <span>ARKHE // ABSURD-04</span>
+        </a>
+
+        <ul class="nav-links" id="main-nav-list" data-mobile-open="false">
+          <li><a href="#anatomi-absurd"><span class="font-mono-code">01.</span> Anatomi &amp; Triade</a></li>
+          <li><a href="#tiga-konsekuensi"><span class="font-mono-code">02.</span> Tiga Konsekuensi &amp; Arketipe</a></li>
+          <li><a href="#spektrum-pemikir"><span class="font-mono-code">03.</span> Komparasi Pemikir</a></li>
+          <li><a href="#simulasi-respons"><span class="font-mono-code">04.</span> Simulasi Krisis</a></li>
+          <li><a href="#pustaka-absurd"><span class="font-mono-code">05.</span> Pustaka Primer</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Ganti mode tampilan terang atau gelap">
+            <span id="theme-toggle-label">TEMA: TERANG</span>
+          </button>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav-list" aria-label="Buka atau tutup menu navigasi">
+            <span>MENU</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="swiss-container">
+    <!-- ======================================================================
+         HERO: KLASIFIKASI ARSIP & DIAGRAM PERSAMAAN ABSURD (SVG INTERAKTIF 1)
+         ====================================================================== -->
+    <section class="hero-grid" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span class="font-mono-code">ARSIP TEMATIK: FILSAFAT KONTINENTAL &amp; EKSISTENSIAL // SUB-FOKUS: ABSURDISME</span>
+          </div>
+
+          <h1 id="hero-heading" style="margin-top: var(--space-6);">
+            Ketika Hasrat Akan Makna Membentur Kebisuan Semesta.
+          </h1>
+
+          <p class="hero-lead" style="margin-top: var(--space-4);">
+            Dalam telaah Albert Camus pada naskah <em>Le Mythe de Sisyphe</em> (1942) dan <em>L'Homme révolté</em> (1951), "Yang Absurd" bukanlah sifat dunia semata dan bukan pula kelemahan akal manusia semata. Absurditas lahir tepat dari konfrontasi tak terdamaikan antara panggilan manusia akan kejelasan makna dan kebisuan dunia yang tak rasional.
+          </p>
+        </div>
+
+        <div class="citation-card">
+          <div class="font-mono-code" style="color: var(--accent);">DEFINISI KANONIK [ABS-00] // LE MYTHE DE SISYPHE (1942)</div>
+          <blockquote class="quote-editorial">
+            "Absurd pada dasarnya adalah keterbelahan. Ia tidak berada pada salah satu dari elemen yang dibandingkan; ia lahir dari konfrontasi mereka." (Le divorce entre l'homme et sa vie, l'acteur et son décor, est proprement le sentiment de l'absurdité.)
+          </blockquote>
+          <div class="font-mono-code text-muted">
+            ALBERT CAMUS // LE MYTHE DE SISYPHE, BAB "LES MURS ABSURDES", HLM. 18 &amp; 48 (EDISI GALLIMARD, 1942)
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+          <a href="#anatomi-absurd" class="btn-swiss btn-swiss-primary">
+            <span>Masuki Lab Diagram Absurd</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#simulasi-respons" class="btn-swiss">
+            <span>Uji Simulasi Krisis Makna</span>
+          </a>
+          <a href="#pustaka-absurd" class="btn-swiss">
+            <span>Indeks Naskah Asli</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan Hero: Diagram SVG Interaktif 1 (Persamaan Absurd) -->
+      <div class="hero-right" aria-label="Simulator Persamaan Absurd">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="font-mono-code" style="color: var(--accent);">DIAGRAM 00 // PERSAMAAN ABSURD (THE ABSURD EQUATION)</span>
+            <span class="font-mono-code text-muted" id="eq-tension-readout">KETEGANGAN: 88%</span>
+          </div>
+          <p class="text-muted" style="font-size: 0.88rem; margin-top: var(--space-1);">
+            Ubah variabel panggilan rasional manusia dan kebisuan dunia untuk melihat bagaimana zona benturan (Absurd) terbentuk atau kabur.
+          </p>
+        </div>
+
+        <div class="svg-frame" id="hero-equation-svg-box">
+          <!-- Dirender secara dinamis oleh renderHeroEquation() -->
+        </div>
+
+        <div class="control-box">
+          <div class="font-mono-code text-muted">PRESET KONDISI EKSISTENSIAL:</div>
+          <div class="preset-row" role="group" aria-label="Preset Kondisi Persamaan Absurd">
+            <button type="button" class="preset-btn" data-eq-preset="routine" aria-pressed="false">
+              01. Rutinitas Mekanis (Sebelum "Mengapa")
+            </button>
+            <button type="button" class="preset-btn" data-eq-preset="lucid" aria-pressed="true">
+              02. Konfrontasi Penuh (Kesadaran Jernih)
+            </button>
+            <button type="button" class="preset-btn" data-eq-preset="leap" aria-pressed="false">
+              03. Lompatan Dogmatis (Pengaburan Kutub)
+            </button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="eq-human-slider">KUTUB A: PANGGILAN MANUSIA AKAN KEJELASAN (L'APPEL HUMAIN)</label>
+              <span class="font-mono-code" id="eq-human-val">90%</span>
+            </div>
+            <input type="range" id="eq-human-slider" min="10" max="100" value="90">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="eq-world-slider">KUTUB B: KEBISUAN IRASIONAL DUNIA (LE SILENCE DU MONDE)</label>
+              <span class="font-mono-code" id="eq-world-val">86%</span>
+            </div>
+            <input type="range" id="eq-world-slider" min="10" max="100" value="86">
+          </div>
+
+          <p id="eq-live-commentary" style="font-size: 0.86rem; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: var(--space-2);">
+            <!-- Komentar filosofis langsung -->
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEKSI 01 (#anatomi-absurd): LAB DIAGRAM NILAI INTERAKTIF (4 TAB SVG)
+         ====================================================================== -->
+    <section id="anatomi-absurd" aria-labelledby="sec1-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 01 // ANATOMI &amp; TRIADE</span>
+        <h2 id="sec1-heading">Laboratorium Diagram Nilai Absurdisme</h2>
+        <span class="font-mono-code text-muted">4 MODUL SVG INTERAKTIF // SITASI PRIMER</span>
+      </div>
+
+      <div class="tab-bar-swiss" role="tablist" aria-label="Pilih Modul Diagram Absurdisme">
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-triad" aria-selected="true" aria-controls="panel-absurd-lab" data-lab="triad">
+          <span class="font-mono-code">[ABS-01] // TRIADE PILIHAN</span>
+          <strong>3 Respons atas Absurd</strong>
+        </button>
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-pillars" aria-selected="false" aria-controls="panel-absurd-lab" data-lab="pillars">
+          <span class="font-mono-code">[ABS-02] // TIGA KONSEKUENSI</span>
+          <strong>Pemberontakan, Kebebasan, Gairah</strong>
+        </button>
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-sisyphus" aria-selected="false" aria-controls="panel-absurd-lab" data-lab="sisyphus">
+          <span class="font-mono-code">[ABS-03] // SIKLUS LERENG</span>
+          <strong>Momen Kesadaran Sisyphus</strong>
+        </button>
+        <button type="button" class="tab-btn-swiss" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-absurd-lab" data-lab="solidarity">
+          <span class="font-mono-code">[ABS-04] // L'HOMME REVOLTE</span>
+          <strong>Dari Solipsisme ke Solidaritas</strong>
+        </button>
+      </div>
+
+      <div class="workbench-grid" id="panel-absurd-lab" role="tabpanel" aria-labelledby="tab-triad">
+        <div class="workbench-info">
+          <div>
+            <div class="font-mono-code" id="lab-code-tag" style="color: var(--accent);">[ABS-01] // UN RAISONNEMENT ABSURDE</div>
+            <h3 id="lab-title" style="margin-top: var(--space-2); font-size: 1.55rem;">Triade Pilihan: Negasi Fisik, Lompatan Filosofis, atau Konfrontasi</h3>
+            <p id="lab-summary" class="text-muted" style="margin-top: var(--space-3);">
+              Ketika seseorang menyadari jurang absurd, ia dihadapkan pada tiga kemungkinan struktural: menghancurkan kutub manusia (pelarian fisik), menghancurkan kutub akal sehat melalui penyerahan dogmatis (bunuh diri filosofis), atau mempertahankan kedua kutub dalam ketegangan sadar.
+            </p>
+          </div>
+
+          <div class="citation-card">
+            <div class="font-mono-code" style="color: var(--accent);">RUJUKAN NASKAH PRIMER</div>
+            <blockquote class="quote-editorial" id="lab-quote">
+              "Hanya ada satu masalah filosofis yang benar-benar serius: yakni bunuh diri. Menilai apakah hidup ini layak atau tidak layak dijalani berarti menjawab pertanyaan fundamental filsafat."
+            </blockquote>
+            <div class="font-mono-code text-muted" id="lab-citation">
+              ALBERT CAMUS // LE MYTHE DE SISYPHE, BAB I ("UN RAISONNEMENT ABSURDE"), HLM. 15 (GALLIMARD, 1942)
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-mono-code text-muted" style="margin-bottom: var(--space-2);">MEKANISME PENGGAMBARAN NILAI</h4>
+            <p id="lab-mechanism" style="font-size: 0.94rem;">
+              Klik salah satu dari 3 jalur respons di panel kanan untuk menginspeksi bagaimana struktur geometri persamaan absurd berubah. Bagi Camus, kejujuran intelektual menuntut kita tidak melarikan diri dari salah satu kutub persamaan.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench-canvas-area">
+          <div class="svg-frame" id="lab-svg-container">
+            <!-- SVG dirender secara dinamis -->
+          </div>
+
+          <div class="telemetry-bar" aria-live="polite">
+            <div class="telemetry-cell">
+              <span class="font-mono-code text-muted" id="lab-tele-l1">KEUTUHAN PERSAMAAN</span>
+              <span class="telemetry-val" id="lab-tele-v1">100% UTUH</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="font-mono-code text-muted" id="lab-tele-l2">STATUS KEJUJURAN RASIONAL</span>
+              <span class="telemetry-val" id="lab-tele-v2">LUCIDITE (JERNIH)</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="font-mono-code text-muted" id="lab-tele-l3">PUTUSAN ETIKA CAMUS</span>
+              <span class="telemetry-val" id="lab-tele-v3">PEMBERONTAKAN SAH</span>
+            </div>
+          </div>
+
+          <div class="control-box" id="lab-controls-container">
+            <!-- Kontrol spesifik tab dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEKSI 02 (#tiga-konsekuensi): TIGA KONSEKUENSI & 5 ARKETIPE MANUSIA ABSURD
+         ====================================================================== -->
+    <section id="tiga-konsekuensi" aria-labelledby="sec2-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 02 // KONSEKUENSI &amp; ARKETIPE</span>
+        <h2 id="sec2-heading">Tiga Konsekuensi Nilai &amp; Potret Manusia Absurd</h2>
+        <span class="font-mono-code text-muted">L'HOMME ABSURDE // BAB II &amp; IV</span>
+      </div>
+
+      <!-- 3 Kolom Konsekuensi Eksistensial -->
+      <div class="consequences-grid">
+        <article class="consequence-card">
+          <div>
+            <span class="font-mono-code" style="color: var(--accent);">KONSEKUENSI 01 // LA REVOLTE</span>
+            <h3 style="margin-top: var(--space-2);">Pemberontakan Batin Tanpa Harapan</h3>
+            <p class="text-muted" style="margin-top: var(--space-3); font-size: 0.94rem;">
+              Pemberontakan bagi Camus bukanlah histeria destruktif, melainkan kepastian akan nasib yang menghancurkan tanpa disertai kepasrahan. Manusia absurd menatap ketiadaan makna tepat di matanya setiap hari tanpa memalsukan penghiburan ilusoris.
+            </p>
+          </div>
+          <div class="font-mono-code text-muted" style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-3);">
+            "Pemberontakan memberi nilai pada kehidupan. Ketika merentang sepanjang masa hidup, ia memulihkan keagungan hidup itu." (Sisyphe, hlm. 78)
+          </div>
+        </article>
+
+        <article class="consequence-card">
+          <div>
+            <span class="font-mono-code" style="color: var(--accent);">KONSEKUENSI 02 // LA LIBERTE</span>
+            <h3 style="margin-top: var(--space-2);">Kebebasan Tindakan Kini-dan-Di-Sini</h3>
+            <p class="text-muted" style="margin-top: var(--space-3); font-size: 0.94rem;">
+              Sebelum berjumpa dengan yang absurd, manusia mengira dirinya bebas padahal ia diperbudak oleh ilusi tujuan masa depan dan karier abadi. Kesadaran akan kematian dan ketiadaan tujuan transenden justru membebaskan kedaulatan tindakan saat ini.
+            </p>
+          </div>
+          <div class="font-mono-code text-muted" style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-3);">
+            "Mencampakkan ilusi tujuan abadi berarti mengembalikan kemerdekaan tindakan kepada manusia." (Sisyphe, hlm. 81-83)
+          </div>
+        </article>
+
+        <article class="consequence-card">
+          <div>
+            <span class="font-mono-code" style="color: var(--accent);">KONSEKUENSI 03 // LA PASSION</span>
+            <h3 style="margin-top: var(--space-2);">Gairah &amp; Etika Kuantitas Pengalaman</h3>
+            <p class="text-muted" style="margin-top: var(--space-3); font-size: 0.94rem;">
+              Jika tidak ada skala nilai mutlak yang menjamin satu nasib lebih mulia daripada nasib lain secara metafisik, maka yang terpenting bukanlah "hidup paling baik menurut dogma", melainkan "hidup paling banyak" dalam kesadaran penuh (<em>vivre le plus</em>).
+            </p>
+          </div>
+          <div class="font-mono-code text-muted" style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-3);">
+            "Merasakan hidupnya, pemberontakannya, kebebasannya, dan sebanyak mungkin: itulah gairah absurd." (Sisyphe, hlm. 87)
+          </div>
+        </article>
+      </div>
+
+      <!-- Eksplorator Interaktif 5 Arketipe Manusia Absurd -->
+      <div class="archetype-strip" aria-label="Eksplorator Arketipe Manusia Absurd">
+        <div class="archetype-selector-col" role="tablist" aria-label="Pilih Arketipe Manusia Absurd">
+          <button type="button" class="archetype-btn" role="tab" aria-selected="true" data-arch-idx="0">
+            <span>01. Don Juan (Etika Kuantitas Kasih)</span>
+            <span class="font-mono-code">[BAB II.1]</span>
+          </button>
+          <button type="button" class="archetype-btn" role="tab" aria-selected="false" data-arch-idx="1">
+            <span>02. Sang Aktor / L'Acteur (Geografi Fana)</span>
+            <span class="font-mono-code">[BAB II.2]</span>
+          </button>
+          <button type="button" class="archetype-btn" role="tab" aria-selected="false" data-arch-idx="2">
+            <span>03. Sang Penakluk / Le Conquérant (Aksi Sejarah)</span>
+            <span class="font-mono-code">[BAB II.3]</span>
+          </button>
+          <button type="button" class="archetype-btn" role="tab" aria-selected="false" data-arch-idx="3">
+            <span>04. Sang Pencipta / Karya Absurd (Kreasi)</span>
+            <span class="font-mono-code">[BAB III]</span>
+          </button>
+          <button type="button" class="archetype-btn" role="tab" aria-selected="false" data-arch-idx="4">
+            <span>05. Sisyphus (Pahlawan Proletar Para Dewa)</span>
+            <span class="font-mono-code">[BAB IV]</span>
+          </button>
+        </div>
+
+        <div class="archetype-detail-col" id="archetype-detail-panel" aria-live="polite">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEKSI 03 (#spektrum-pemikir): MATRIKS KOMPARASI 5 PEMIKIR
+         ====================================================================== -->
+    <section id="spektrum-pemikir" aria-labelledby="sec3-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 03 // KOMPARASI PEMIKIR</span>
+        <h2 id="sec3-heading">Spektrum Krisis Makna: Kierkegaard, Nietzsche, Sartre, Camus, Nagel</h2>
+        <span class="font-mono-code text-muted">5 FILSUF // 4 DIMENSI ANALISIS</span>
+      </div>
+
+      <div class="thinker-section">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4);">
+          <p class="text-muted">
+            Absurdisme sering disamakan secara keliru dengan eksistensialisme religius, nihilisme, atau eksistensialisme Sartrean. Pilih dimensi analisis di bawah ini untuk memetakan perbedaan tajam di antara kelima pemikir.
+          </p>
+          <div class="dimension-bar" role="group" aria-label="Pilih Dimensi Komparasi Pemikir">
+            <button type="button" class="btn-swiss" data-dim-key="origin" aria-pressed="true">01. Sumber Absurditas</button>
+            <button type="button" class="btn-swiss" data-dim-key="hope" aria-pressed="false">02. Sikap atas Transendensi</button>
+            <button type="button" class="btn-swiss" data-dim-key="ethics" aria-pressed="false">03. Konstruksi Nilai Etis</button>
+            <button type="button" class="btn-swiss" data-dim-key="critique" aria-pressed="false">04. Kritik Silang &amp; Posisi</button>
+          </div>
+        </div>
+
+        <div class="thinker-matrix-grid" id="thinker-matrix-container" aria-live="polite">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEKSI 04 (#simulasi-respons): LABORATORIUM KRISIS MAKNA & DILEMA NILAI
+         ====================================================================== -->
+    <section id="simulasi-respons" aria-labelledby="sec4-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 04 // SIMULASI KRISIS</span>
+        <h2 id="sec4-heading">Laboratorium Krisis Makna &amp; Uji Respons Etis</h2>
+        <span class="font-mono-code text-muted">4 STUDI KASUS // EVALUASI NILAI</span>
+      </div>
+
+      <div class="dilemma-wrapper">
+        <div class="dilemma-stepper" role="group" aria-label="Pilih Skenario Krisis Makna">
+          <button type="button" class="dilemma-step-btn" data-crisis-idx="0" aria-current="step">
+            KASUS 01 // WABAH ORAN (LA PESTE, 1947)
+          </button>
+          <button type="button" class="dilemma-step-btn" data-crisis-idx="1">
+            KASUS 02 // PENGADilan MEURSAULT (L'ETRANGER, 1942)
+          </button>
+          <button type="button" class="dilemma-step-btn" data-crisis-idx="2">
+            KASUS 03 // RUNTUHNYA DEKOR KORPORAT (SISYPHE)
+          </button>
+          <button type="button" class="dilemma-step-btn" data-crisis-idx="3">
+            KASUS 04 // BATAS REVOLUSI (L'HOMME REVOLTE, 1951)
+          </button>
+        </div>
+
+        <div class="dilemma-stage-grid">
+          <div class="dilemma-scenario-box">
+            <div>
+              <span class="font-mono-code" id="crisis-code" style="color: var(--accent);">[KASUS-01] // SOLIDARITAS DI TENGAH EPIDEMI</span>
+              <h3 id="crisis-title" style="margin-top: var(--space-2); font-size: 1.45rem;">Dokter Bernard Rieux &amp; Wabah Tanpa Akhir</h3>
+              <p id="crisis-desc" style="margin-top: var(--space-4); color: var(--text-secondary);">
+                Kota Oran dikarantina total akibat wabah sampar mematikan. Serum medis sering gagal dan setiap kemenangan atas penyakit hanya bersifat sementara. Sebagai tenaga medis, kamu menyadari bahwa secara kosmis kematian akan selalu menang pada akhirnya.
+              </p>
+            </div>
+            <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+              <span class="font-mono-code text-muted">PERTANYAAN EKSISTENSIAL:</span>
+              <p id="crisis-prompt" style="font-weight: 600; margin-top: var(--space-1);">
+                Mengapa dan bagaimana seseorang terus merawat sesama ketika tidak ada jaminan kemenangan final maupun pahala transenden?
+              </p>
+            </div>
+          </div>
+
+          <div class="dilemma-options-list" id="crisis-choices-container" role="group" aria-label="Pilihan Sikap Filosofis">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono-code text-muted" style="margin-bottom: var(--space-3);">
+            MATRIKS EVALUASI 4 SIKAP FILOSOFIS (SOROTAN MERAH MENUNJUKKAN PILIHANMU):
+          </div>
+          <div class="analysis-matrix" id="crisis-matrix-output" aria-live="polite">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEKSI 05 (#pustaka-absurd): INDEKS PUSTAKA PRIMER & STATUS UI (R-27)
+         ====================================================================== -->
+    <section id="pustaka-absurd" aria-labelledby="sec5-heading">
+      <div class="section-banner">
+        <span class="section-index-badge">SEKSI 05 // PUSTAKA PRIMER</span>
+        <h2 id="sec5-heading">Katalog Naskah Primer &amp; Lokator Sitasi Absurdisme</h2>
+        <span class="font-mono-code text-muted">8 NASKAH KANONIK // VERIFIKASI EDISI</span>
+      </div>
+
+      <div class="archive-section">
+        <div class="archive-toolbar">
+          <div class="field-group">
+            <label for="archive-search-input">CARI KATA KUNCI, JUDUL NASKAH, KONSEP, ATAU PENULIS</label>
+            <input type="search" id="archive-search-input" class="input-swiss" placeholder="Ketik misal: Sisyphe, La Peste, Kierkegaard, Nagel, Kafka...">
+          </div>
+
+          <div class="field-group">
+            <label for="archive-category-select">FILTER KELOMPOK NASKAH</label>
+            <select id="archive-category-select" class="select-swiss">
+              <option value="ALL">Semua Kelompok (8 Naskah)</option>
+              <option value="Siklus Absurd Camus">Siklus Absurd (Camus, 1942)</option>
+              <option value="Siklus Pemberontakan Camus">Siklus Pemberontakan (Camus, 1947-1951)</option>
+              <option value="Prekursor & Kontemporer">Prekursor &amp; Eksistensialisme</option>
+              <option value="Kritik Analitik">Filsafat Analitik (Nagel)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>PENGUJI STATUS UI EKSPLISIT [R-27]</label>
+            <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+              <button type="button" class="btn-swiss" id="sim-loading-btn">Simulasi Loading</button>
+              <button type="button" class="btn-swiss" id="sim-error-btn">Simulasi Error</button>
+              <button type="button" class="btn-swiss" id="sim-reset-btn">Normal / Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="archive-ledger" id="archive-ledger-container" aria-live="polite">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER & LOG RASIONALITAS DESAIN (R-31)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="swiss-container">
+      <div class="footer-grid">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div class="font-mono-code" style="color: var(--accent);">
+            ARKHE // ARSIP ABSURDISME: TELAAH NILAI &amp; PEMBERONTAKAN
+          </div>
+          <p class="text-muted" style="font-size: 0.88rem;">
+            Seluruh rujukan teks menggunakan edisi kanonik: Albert Camus (<em>Essais</em> &amp; <em>Théâtre, Récits, Nouvelles</em>, Bibliothèque de la Pléiade / Gallimard), Søren Kierkegaard (<em>Frygt og Bæven</em>, 1843), Jean-Paul Sartre (<em>L'Être et le Néant</em>, 1943), dan Thomas Nagel (<em>The Journal of Philosophy</em>, Vol. 68, No. 20, 1971).
+          </p>
+          <div class="font-mono-code text-muted">
+            DESIGN READ: MODERN SWISS ARCHIVE // ENERGY 2 / RHYTHM 3 / MOTION 2 // ZERO EM-DASH
+          </div>
+        </div>
+
+        <div>
+          <details class="rationale-details" open>
+            <summary>
+              <span>LOG RASIONALITAS DESAIN &amp; KEPATUHAN ANTI-SLOP [R-31]</span>
+              <span>[DETAIL]</span>
+            </summary>
+            <ul class="rationale-list">
+              <li><strong>Palet Kertas Arsip (#F4F1EA), Tinta (#121212), dan Vermilion (#D9381E):</strong> Mematuhi batas 3 warna inti + 1 aksen (R-29) dengan rasio kontras teks utama di atas 14:1 (R-25).</li>
+              <li><strong>5 Instrumen SVG Konseptual Interaktif (R-22 &amp; R-40):</strong> Menggantikan ilustrasi dekoratif pasif dengan model matematika-filosofis yang dapat diuji langsung (Persamaan Absurd, Triade Pilihan, Radar 3 Konsekuensi, Siklus Sisyphus, dan Jembatan Solidaritas).</li>
+              <li><strong>RHYTHM 3 (Komposisi Bervariasi per Seksi, R-05):</strong> Mengombinasikan Split Hero 6/6, Workbench 5/7, Grid 3 Konsekuensi + Panel Arketipe 4/8, Matriks 5 Pemikir, dan Tabel Arsip Katalog.</li>
+              <li><strong>Ketahanan Status UI Eksplisit (R-27):</strong> Menyediakan penanganan kondisi Kosong (Empty), Memuat (Loading), dan Gangguan (Error) pada indeks pustaka primer.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LOGIKA JAVASCRIPT INTERAKTIF (MANDIRI, TANPA EM-DASH, RESPONSIF)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. DIAGRAM 00 (HERO): SIMULATOR PERSAMAAN ABSURD (THE ABSURD EQUATION)
+         ---------------------------------------------------------------------- */
+      const eqState = {
+        humanCall: 90,
+        worldSilence: 86,
+        activePreset: 'lucid'
+      };
+
+      const heroSvgBox = document.getElementById('hero-equation-svg-box');
+      const eqHumanSlider = document.getElementById('eq-human-slider');
+      const eqWorldSlider = document.getElementById('eq-world-slider');
+      const eqHumanVal = document.getElementById('eq-human-val');
+      const eqWorldVal = document.getElementById('eq-world-val');
+      const eqTensionReadout = document.getElementById('eq-tension-readout');
+      const eqCommentary = document.getElementById('eq-live-commentary');
+      const eqPresetBtns = document.querySelectorAll('[data-eq-preset]');
+
+      function renderHeroEquation() {
+        const h = eqState.humanCall;
+        const w = eqState.worldSilence;
+        const tension = Math.round((h * w) / 100);
+
+        eqHumanVal.textContent = h + '%';
+        eqWorldVal.textContent = w + '%';
+        eqTensionReadout.textContent = 'KETEGANGAN ABSURD: ' + tension + '%';
+
+        const leftCircleX = Math.round(145 + (h / 100) * 95);
+        const rightCircleX = Math.round(455 - (w / 100) * 95);
+        const radiusH = Math.round(52 + (h / 100) * 38);
+        const radiusW = Math.round(52 + (w / 100) * 38);
+
+        let statusTitle = 'KONFRONTASI JERNIH (L\'ABSURDE)';
+        let commentaryText = 'Kedua kutub dipertahankan secara jujur: hasrat manusia akan kesatuan rasional membentur dunia yang bisu. Dari gesekan inilah nilai pemberontakan lahir (Le Mythe de Sisyphe, hlm. 48).';
+
+        if (h < 40) {
+          statusTitle = 'TIDUR MEKANIS (SEBELUM PERTANYAAN "MENGAPA")';
+          commentaryText = 'Ketika panggilan kesadaran rendah, manusia hidup dalam gerak mekanis ("Bangun, trem, empat jam di kantor, makan, tidur") hingga suatu hari "mengapa" bangkit dan meruntuhkan dekor (hlm. 27).';
+        } else if (w < 40) {
+          statusTitle = 'PENGABURAN REALITAS (LOMPATAN DOGMATIS)';
+          commentaryText = 'Menurunkan kutub irasionalitas dunia dengan memaksakan penjelasan mistis atau rasionalisme mutlak berarti menghapus salah satu suku persamaan melalui bunuh diri filosofis (hlm. 50-65).';
+        }
+
+        // Bangun gelombang interferensi di tengah jika terjadi benturan kuat
+        let wavesSvg = '';
+        if (tension >= 45) {
+          const midX = Math.round((leftCircleX + rightCircleX) / 2);
+          wavesSvg =
+            '<line x1="' + midX + '" y1="35" x2="' + midX + '" y2="215" stroke="var(--accent)" stroke-width="2.5"/>' +
+            '<rect x="' + (midX - 28) + '" y="95" width="56" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
+            '<text x="' + midX + '" y="122" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">ZONA</text>' +
+            '<text x="' + midX + '" y="135" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">ABSURD</text>';
+        }
+
+        heroSvgBox.innerHTML =
+          '<svg width="600" height="250" viewBox="0 0 600 250" role="img" aria-label="Diagram SVG Persamaan Konfrontasi Absurd antara Panggilan Manusia dan Kebisuan Dunia">' +
+          '<defs>' +
+          '<pattern id="heroSwissGrid" width="20" height="20" patternUnits="userSpaceOnUse">' +
+          '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--border-subtle)" stroke-width="0.5"/>' +
+          '</pattern>' +
+          '</defs>' +
+          '<rect width="600" height="250" fill="url(#heroSwissGrid)"/>' +
+          '<line x1="20" y1="125" x2="580" y2="125" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>' +
+          '<!-- Kutub A: Panggilan Manusia -->' +
+          '<circle cx="' + leftCircleX + '" cy="125" r="' + radiusH + '" fill="var(--bg-secondary)" fill-opacity="0.78" stroke="var(--text-primary)" stroke-width="2"/>' +
+          '<text x="' + (leftCircleX - 18) + '" y="120" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KUTUB MANUSIA</text>' +
+          '<text x="' + (leftCircleX - 18) + '" y="136" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="10">Hasrat: ' + h + '%</text>' +
+          '<!-- Kutub B: Kebisuan Dunia -->' +
+          '<circle cx="' + rightCircleX + '" cy="125" r="' + radiusW + '" fill="var(--bg-secondary)" fill-opacity="0.78" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 3"/>' +
+          '<text x="' + (rightCircleX + 18) + '" y="120" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KUTUB DUNIA</text>' +
+          '<text x="' + (rightCircleX + 18) + '" y="136" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="10">Kebisuan: ' + w + '%</text>' +
+          wavesSvg +
+          '<rect x="16" y="14" width="568" height="24" fill="var(--bg-primary)" stroke="var(--border-strong)" stroke-width="1"/>' +
+          '<text x="300" y="30" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">STATUS PERSAMAAN: ' + statusTitle + '</text>' +
+          '<text x="300" y="238" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="9">RUMUS CAMUS: MANUSIA (RASIO) + DUNIA (IRASIONAL) = KONFRONTASI ABSURD</text>' +
+          '</svg>';
+
+        eqCommentary.innerHTML = '<strong>Analisis Konseptual:</strong> ' + commentaryText;
+      }
+
+      eqHumanSlider.addEventListener('input', function (e) {
+        eqState.humanCall = parseInt(e.target.value, 10);
+        eqPresetBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        renderHeroEquation();
+      });
+
+      eqWorldSlider.addEventListener('input', function (e) {
+        eqState.worldSilence = parseInt(e.target.value, 10);
+        eqPresetBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        renderHeroEquation();
+      });
+
+      eqPresetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const preset = btn.getAttribute('data-eq-preset');
+          eqPresetBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+
+          if (preset === 'routine') {
+            eqState.humanCall = 22;
+            eqState.worldSilence = 85;
+          } else if (preset === 'lucid') {
+            eqState.humanCall = 92;
+            eqState.worldSilence = 88;
+          } else if (preset === 'leap') {
+            eqState.humanCall = 88;
+            eqState.worldSilence = 20;
+          }
+          eqHumanSlider.value = String(eqState.humanCall);
+          eqWorldSlider.value = String(eqState.worldSilence);
+          renderHeroEquation();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. SEKSI 01 (#anatomi-absurd): 4 TAB LABORATORIUM DIAGRAM SVG
+         ---------------------------------------------------------------------- */
+      const LAB_METADATA = {
+        triad: {
+          codeTag: '[ABS-01] // UN RAISONNEMENT ABSURDE (BAB I)',
+          title: 'Triade Pilihan: Negasi Fisik, Lompatan Filosofis, atau Konfrontasi',
+          summary: 'Ketika seseorang menyadari jurang absurd, ia dihadapkan pada tiga kemungkinan struktural: menghancurkan kutub manusia (pelarian fisik), menghancurkan kutub akal sehat melalui penyerahan dogmatis (bunuh diri filosofis), atau mempertahankan kedua kutub dalam ketegangan sadar.',
+          quote: '"Hanya ada satu masalah filosofis yang benar-benar serius: yakni bunuh diri. Menilai apakah hidup ini layak atau tidak layak dijalani berarti menjawab pertanyaan fundamental filsafat."',
+          citation: 'ALBERT CAMUS // LE MYTHE DE SISYPHE, BAB I ("UN RAISONNEMENT ABSURDE"), HLM. 15 (GALLIMARD, 1942)',
+          mechanism: 'Klik salah satu dari 3 jalur respons di panel kontrol untuk menguji dampaknya terhadap keutuhan tiga titik relasi (Manusia, Dunia, dan Konfrontasi).'
+        },
+        pillars: {
+          codeTag: '[ABS-02] // TIGA KONSEKUENSI EKSISTENSIAL (BAB I AKHIR)',
+          title: 'Geometri Tiga Pilar Nilai: Pemberontakan, Kebebasan, Gairah',
+          summary: 'Dari penolakan untuk menyerah, Camus menarik tiga konsekuensi praktis yang mengubah kehampaan kosmis menjadi etika kehidupan: Pemberontakan (La Révolte), Kebebasan (La Liberté), dan Gairah (La Passion).',
+          quote: '"Dengan demikian, dari kesadaran akan yang absurd saya menarik tiga konsekuensi: yakni pemberontakan saya, kebebasan saya, dan gairah saya. Hanya melalui permainan kesadaran semata saya mengubah apa yang semula merupakan undangan menuju kematian menjadi aturan hidup."',
+          citation: 'ALBERT CAMUS // LE MYTHE DE SISYPHE, BAB I ("LA LIBERTE ABSURDE"), HLM. 88 (GALLIMARD, 1942)',
+          mechanism: 'Atur slider intensitas ketiga pilar nilai di bawah kanvas untuk memetakan luas poligon vitalitas absurd pada diagram geometri tiga sumbu.'
+        },
+        sisyphus: {
+          codeTag: '[ABS-03] // LE MYTHE DE SISYPHE (BAB IV)',
+          title: 'Siklus Lereng Sisyphus & Momen Kesadaran Saat Menurun',
+          summary: 'Dihukum oleh para dewa untuk mendorong batu raksasa ke puncak gunung yang selalu menggelinding turun kembali, Sisyphus mencapai kemenangan tragisnya tepat pada momen jeda saat ia menuruni lereng dengan kesadaran penuh.',
+          quote: '"Pada setiap saat ketika ia meninggalkan puncak dan perlahan turun menuju sarang para dewa, ia lebih tinggi daripada nasibnya. Ia lebih kuat daripada batunya."',
+          citation: 'ALBERT CAMUS // LE MYTHE DE SISYPHE, BAB IV, HLM. 165-168 (GALLIMARD, 1942)',
+          mechanism: 'Geser fase perjalanan Sisyphus (0% hingga 100%) atau pilih salah satu dari 3 fase kunci (Pendakian Fisik, Puncak Gravitasi, atau Penurunan Sadar) untuk melihat perubahan vektor otonomi batin.'
+        },
+        solidarity: {
+          codeTag: '[ABS-04] // L\'HOMME REVOLTE (1951, BAB I & V)',
+          title: 'Dari Kesadaran Individu Menuju Solidaritas Etis & Batas (La Mesure)',
+          summary: 'Dalam L\'Homme révolté (1951), Camus melangkah melampaui solipsisme individu. Jika hidupku sendiri bernilai sehingga aku menolak bunuh diri, maka hidup sesama manusia juga harus dipertahankan dari pembunuhan dan tirani ideologis.',
+          quote: '"Dalam pengalaman absurd, penderitaan bersifat individual. Namun begitu gerakan pemberontakan dimulai, ia memiliki kesadaran bahwa pengalaman tersebut bersifat kolektif. Aku memberontak, maka kita ada (Je me révolte, donc nous sommes)."',
+          citation: 'ALBERT CAMUS // L\'HOMME REVOLTE, BAB I, HLM. 36 (GALLIMARD, 1951)',
+          mechanism: 'Uji spektrum tindakan kolektif di bawah ini untuk membedakan antara Pemberontakan Otentik yang menjaga batas kemanusiaan (La Mesure) dan Revolusi Totaliter yang menghalalkan pembunuhan.'
+        }
+      };
+
+      let activeLabKey = 'triad';
+      let triadChoice = 'confrontation'; // 'physical' | 'philosophical' | 'confrontation'
+      const pillarsState = { revolt: 90, freedom: 85, passion: 88 };
+      let sisyphusPhase = 78; // 0..45 Ascent, 46..55 Peak, 56..100 Lucid Descent
+      let solidarityMode = 'mesure'; // 'solipsism' | 'mesure' | 'totality'
+
+      const labSvgContainer = document.getElementById('lab-svg-container');
+      const labControlsContainer = document.getElementById('lab-controls-container');
+      const labTeleL1 = document.getElementById('lab-tele-l1');
+      const labTeleV1 = document.getElementById('lab-tele-v1');
+      const labTeleL2 = document.getElementById('lab-tele-l2');
+      const labTeleV2 = document.getElementById('lab-tele-v2');
+      const labTeleL3 = document.getElementById('lab-tele-l3');
+      const labTeleV3 = document.getElementById('lab-tele-v3');
+
+      function updateLabMeta(key) {
+        const m = LAB_METADATA[key];
+        document.getElementById('lab-code-tag').textContent = m.codeTag;
+        document.getElementById('lab-title').textContent = m.title;
+        document.getElementById('lab-summary').textContent = m.summary;
+        document.getElementById('lab-quote').textContent = m.quote;
+        document.getElementById('lab-citation').textContent = m.citation;
+        document.getElementById('lab-mechanism').textContent = m.mechanism;
+      }
+
+      function renderTriadLab() {
+        let eqStatus = '100% UTUH (3 TITIK AKTIF)';
+        let reasonStatus = 'LUCIDITE (KESADARAN PENUH)';
+        let camusVerdict = 'PEMBERONTAKAN OTENTIK';
+        let explanation = 'Mempertahankan baik panggilan rasional manusia maupun fakta kebisuan dunia tanpa melarikan diri. Di sinilah kebebasan dan kreasi absurd berpijak.';
+
+        let humanOpacity = '1';
+        let reasonOpacity = '1';
+        let tensionColor = 'var(--accent)';
+
+        if (triadChoice === 'physical') {
+          eqStatus = 'RUNtUH (KUTUB MANUSIA DIHAPUS)';
+          reasonStatus = 'KAPITULASI / PENGAKUAN KALAH';
+          camusVerdict = 'DITOLAK (BUKAN SOLUSI)';
+          explanation = 'Negasi fisik menghancurkan kesadaran manusia itu sendiri. Camus menolak jalan ini karena ia tidak menyelesaikan masalah absurd, melainkan menyerah padanya (Sisyphe, hlm. 76).';
+          humanOpacity = '0.2';
+          tensionColor = 'var(--border-subtle)';
+        } else if (triadChoice === 'philosophical') {
+          eqStatus = 'DISTORSI (AKAL SEHAT DIKORBANKAN)';
+          reasonStatus = 'LOMPATAN DOGMATIS (CREDO QUIA ABSURDUM)';
+          camusVerdict = 'DITOLAK (BUNUH DIRI FILOSOFIS)';
+          explanation = 'Dikritik Camus pada pemikiran Chestov, Jaspers, dan Kierkegaard: ketika akal membentur batas, mereka justru mendewakan yang irasional dan melompat ke dalam kepastian transenden (Sisyphe, hlm. 50-65).';
+          reasonOpacity = '0.25';
+          tensionColor = 'var(--border-subtle)';
+        }
+
+        labTeleL1.textContent = 'KEUTUHAN TRIADE';
+        labTeleV1.textContent = eqStatus;
+        labTeleL2.textContent = 'STATUS KOGNITIF';
+        labTeleV2.textContent = reasonStatus;
+        labTeleL3.textContent = 'EVALUASI CAMUS';
+        labTeleV3.textContent = camusVerdict;
+
+        labSvgContainer.innerHTML =
+          '<svg width="640" height="310" viewBox="0 0 640 310" role="img" aria-label="Diagram Segitiga Triade Pilihan atas Absurd">' +
+          '<rect width="640" height="310" fill="var(--bg-primary)"/>' +
+          '<!-- Garis Segitiga Ketegangan -->' +
+          '<polygon points="320,48 135,245 505,245" fill="var(--bg-secondary)" fill-opacity="0.5" stroke="' + tensionColor + '" stroke-width="2.5"/>' +
+          '<!-- Titik Puncak: Ketegangan Absurd -->' +
+          '<rect x="235" y="24" width="170" height="44" fill="var(--bg-elevated)" stroke="' + tensionColor + '" stroke-width="2"/>' +
+          '<text x="320" y="44" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KONFRONTASI ABSURD</text>' +
+          '<text x="320" y="59" text-anchor="middle" fill="' + tensionColor + '" font-family="IBM Plex Mono, monospace" font-size="9">KETEGANGAN HIDUP</text>' +
+          '<!-- Titik Kiri Bawah: Kesadaran Manusia -->' +
+          '<g opacity="' + humanOpacity + '">' +
+          '<rect x="55" y="220" width="175" height="54" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="2"/>' +
+          '<text x="142" y="244" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KESADARAN MANUSIA</text>' +
+          '<text x="142" y="261" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="9">Keberadaan Fisik &amp; Batin</text>' +
+          '</g>' +
+          '<!-- Titik Kanan Bawah: Tuntutan Akal & Kebisuan Dunia -->' +
+          '<g opacity="' + reasonOpacity + '">' +
+          '<rect x="410" y="220" width="175" height="54" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="2"/>' +
+          '<text x="497" y="244" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KEJUJURAN RASIONAL</text>' +
+          '<text x="497" y="261" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="9">Menolak Ilusi Transenden</text>' +
+          '</g>' +
+          '<text x="320" y="165" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">' + camusVerdict + '</text>' +
+          '</svg>';
+
+        labControlsContainer.innerHTML =
+          '<div class="font-mono-code text-muted">PILIH JALUR RESPONS UNTUK MENGUJI STRUKTUR PERSAMAAN:</div>' +
+          '<div class="chip-grid">' +
+          '<button type="button" class="chip-toggle" data-triad-opt="physical" aria-pressed="' + (triadChoice === 'physical') + '">' +
+          '<span>01. Negasi Fisik (Pelarian Diri)</span>' +
+          '<span class="font-mono-code">[HAPUS KUTUB KIRI]</span>' +
+          '</button>' +
+          '<button type="button" class="chip-toggle" data-triad-opt="philosophical" aria-pressed="' + (triadChoice === 'philosophical') + '">' +
+          '<span>02. Bunuh Diri Filosofis (Lompatan Iman)</span>' +
+          '<span class="font-mono-code">[HAPUS KUTUB KANAN]</span>' +
+          '</button>' +
+          '<button type="button" class="chip-toggle" data-triad-opt="confrontation" aria-pressed="' + (triadChoice === 'confrontation') + '">' +
+          '<span>03. Konfrontasi Jernih (Pemberontakan)</span>' +
+          '<span class="font-mono-code">[JAGA KETEGANGAN]</span>' +
+          '</button>' +
+          '</div>' +
+          '<p style="font-size:0.88rem; color:var(--text-secondary);"><strong>Sintesis:</strong> ' + explanation + '</p>';
+
+        labControlsContainer.querySelectorAll('[data-triad-opt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            triadChoice = btn.getAttribute('data-triad-opt');
+            renderTriadLab();
+          });
+        });
+      }
+
+      function renderPillarsLab() {
+        const r = pillarsState.revolt;
+        const f = pillarsState.freedom;
+        const p = pillarsState.passion;
+        const avg = Math.round((r + f + p) / 3);
+
+        // Titik pusat radar di (320, 165), jari-jari maks 110
+        const topY = Math.round(165 - (r / 100) * 105);
+        const leftX = Math.round(320 - (f / 100) * 95);
+        const leftY = Math.round(165 + (f / 100) * 65);
+        const rightX = Math.round(320 + (p / 100) * 95);
+        const rightY = Math.round(165 + (p / 100) * 65);
+
+        let balanceState = 'VITALITAS ABSURD PENUH';
+        if (avg < 50) {
+          balanceState = 'APATIS / KEHILANGAN DAYA HIDUP';
+        } else if (r < 45) {
+          balanceState = 'KEPASRAHAN TANPA PERLAWANAN';
+        }
+
+        labTeleL1.textContent = 'INDEKS VITALITAS ABSURD';
+        labTeleV1.textContent = avg + '%';
+        labTeleL2.textContent = 'KESEIMBANGAN TRIADIK';
+        labTeleV2.textContent = balanceState;
+        labTeleL3.textContent = 'ORIENTASI ETIKA';
+        labTeleV3.textContent = 'KUANTITAS KESADARAN';
+
+        labSvgContainer.innerHTML =
+          '<svg width="640" height="310" viewBox="0 0 640 310" role="img" aria-label="Diagram Radar Geometri Tiga Konsekuensi Nilai Camus">' +
+          '<rect width="640" height="310" fill="var(--bg-primary)"/>' +
+          '<!-- Sumbu Referensi -->' +
+          '<polygon points="320,60 225,230 415,230" fill="none" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>' +
+          '<line x1="320" y1="165" x2="320" y2="55" stroke="var(--border-subtle)"/>' +
+          '<line x1="320" y1="165" x2="220" y2="235" stroke="var(--border-subtle)"/>' +
+          '<line x1="320" y1="165" x2="420" y2="235" stroke="var(--border-subtle)"/>' +
+          '<!-- Poligon Nilai Aktif -->' +
+          '<polygon points="320,' + topY + ' ' + leftX + ',' + leftY + ' ' + rightX + ',' + rightY + '" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>' +
+          '<circle cx="320" cy="' + topY + '" r="6" fill="var(--accent)"/>' +
+          '<circle cx="' + leftX + '" cy="' + leftY + '" r="6" fill="var(--accent)"/>' +
+          '<circle cx="' + rightX + '" cy="' + rightY + '" r="6" fill="var(--accent)"/>' +
+          '<!-- Label Sumbu -->' +
+          '<text x="320" y="38" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">01. LA REVOLTE (' + r + '%)</text>' +
+          '<text x="165" y="262" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">02. LA LIBERTE (' + f + '%)</text>' +
+          '<text x="475" y="262" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">03. LA PASSION (' + p + '%)</text>' +
+          '</svg>';
+
+        labControlsContainer.innerHTML =
+          '<div class="slider-group">' +
+          '<div class="slider-label-row"><label for="p-revolt">01. PEMBERONTAKAN (LA REVOLTE: PENOLAKAN MENYERAH)</label><span class="font-mono-code">' + r + '%</span></div>' +
+          '<input type="range" id="p-revolt" min="15" max="100" value="' + r + '">' +
+          '</div>' +
+          '<div class="slider-group">' +
+          '<div class="slider-label-row"><label for="p-freedom">02. KEBEBASAN ABSURD (LA LIBERTE: OTONOMI SAAT INI)</label><span class="font-mono-code">' + f + '%</span></div>' +
+          '<input type="range" id="p-freedom" min="15" max="100" value="' + f + '">' +
+          '</div>' +
+          '<div class="slider-group">' +
+          '<div class="slider-label-row"><label for="p-passion">03. GAIRAH HIDUP (LA PASSION: KUANTITAS PENGALAMAN SADAR)</label><span class="font-mono-code">' + p + '%</span></div>' +
+          '<input type="range" id="p-passion" min="15" max="100" value="' + p + '">' +
+          '</div>';
+
+        document.getElementById('p-revolt').addEventListener('input', function (e) {
+          pillarsState.revolt = parseInt(e.target.value, 10);
+          renderPillarsLab();
+        });
+        document.getElementById('p-freedom').addEventListener('input', function (e) {
+          pillarsState.freedom = parseInt(e.target.value, 10);
+          renderPillarsLab();
+        });
+        document.getElementById('p-passion').addEventListener('input', function (e) {
+          pillarsState.passion = parseInt(e.target.value, 10);
+          renderPillarsLab();
+        });
+      }
+
+      function renderSisyphusLab() {
+        const p = sisyphusPhase;
+        let phaseTitle = '';
+        let lucidityLevel = '';
+        let figureX = 0;
+        let figureY = 0;
+        let rockX = 0;
+        let rockY = 0;
+        let note = '';
+
+        if (p <= 45) {
+          // Pendakian
+          const ratio = p / 45;
+          figureX = Math.round(110 + ratio * 250);
+          figureY = Math.round(250 - ratio * 170);
+          rockX = figureX + 18;
+          rockY = figureY - 14;
+          phaseTitle = 'FASE 01: PENDAKIAN & KETEGANGAN OTOT';
+          lucidityLevel = 'PERJUANGAN FISIK (EFFORT)';
+          note = 'Wajah yang menegang, pipi yang menempel pada batu dingin, dan bahu yang menahan massa tanah liat: Sisyphus mengerahkan seluruh eksistensinya pada tugas di hadapannya.';
+        } else if (p <= 58) {
+          // Puncak & Batu Menggelinding
+          figureX = 365;
+          figureY = 80;
+          const dropRatio = (p - 45) / 13;
+          rockX = Math.round(375 - dropRatio * 240);
+          rockY = Math.round(76 + dropRatio * 170);
+          phaseTitle = 'FASE 02: PUNCAK & RUNTUHNYA BATU';
+          lucidityLevel = 'PENGAMATAN JERNIH';
+          note = 'Di puncak, Sisyphus menyaksikan batu itu meluncur turun kembali ke dataran rendah dalam hitungan detik. Hukum gravitasi kosmis bekerja tanpa kompromi.';
+        } else {
+          // Momen Menuruni Bukit (Kemenangan Tragis)
+          const descRatio = (p - 58) / 42;
+          figureX = Math.round(365 - descRatio * 230);
+          figureY = Math.round(80 + descRatio * 165);
+          rockX = 115;
+          rockY = 246;
+          phaseTitle = 'FASE 03: MENURUNI LERENG (KEMENANGAN KESADARAN)';
+          lucidityLevel = 'SUPERIOR ATAS TAKDIR (100%)';
+          note = 'Inilah momen yang paling menarik perhatian Camus: satu jam pernapasan saat Sisyphus berjalan turun. Karena ia sadar sepenuhnya dan tidak berharap pada ilusi, hukuman para dewa kehilangan daya siksanya.';
+        }
+
+        labTeleL1.textContent = 'FASE SIKLUS LERENG';
+        labTeleV1.textContent = phaseTitle;
+        labTeleL2.textContent = 'DERAJAT KESADARAN';
+        labTeleV2.textContent = lucidityLevel;
+        labTeleL3.textContent = 'POSISI SIKLUS';
+        labTeleV3.textContent = p + '% DARI PUTARAN';
+
+        labSvgContainer.innerHTML =
+          '<svg width="640" height="310" viewBox="0 0 640 310" role="img" aria-label="Diagram SVG Siklus Lereng Sisyphus dan Momen Penurunan Sadar">' +
+          '<rect width="640" height="310" fill="var(--bg-primary)"/>' +
+          '<!-- Gunung Geometris -->' +
+          '<polygon points="85,260 375,65 555,260" fill="var(--bg-secondary)" stroke="var(--border-strong)" stroke-width="2"/>' +
+          '<line x1="85" y1="260" x2="375" y2="65" stroke="var(--text-primary)" stroke-width="3"/>' +
+          '<!-- Batu Absurd -->' +
+          '<circle cx="' + rockX + '" cy="' + rockY + '" r="16" fill="var(--text-primary)" stroke="var(--bg-primary)" stroke-width="2"/>' +
+          '<!-- Penanda Posisi Sisyphus -->' +
+          '<rect x="' + (figureX - 9) + '" y="' + (figureY - 9) + '" width="18" height="18" fill="var(--accent)" stroke="var(--bg-primary)" stroke-width="2"/>' +
+          '<text x="' + figureX + '" y="' + (figureY - 16) + '" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">SISYPHUS</text>' +
+          '<text x="320" y="292" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="10">"IL FAUT IMAGINER SISYPHE HEUREUX" (CAMUS, 1942, HLM. 168)</text>' +
+          '</svg>';
+
+        labControlsContainer.innerHTML =
+          '<div class="preset-row">' +
+          '<button type="button" class="preset-btn" data-sis-preset="25" aria-pressed="' + (p <= 45) + '">01. Fase Mendorong Batu (Pendakian)</button>' +
+          '<button type="button" class="preset-btn" data-sis-preset="52" aria-pressed="' + (p > 45 && p <= 58) + '">02. Puncak &amp; Batu Menggelinding</button>' +
+          '<button type="button" class="preset-btn" data-sis-preset="80" aria-pressed="' + (p > 58) + '">03. Momen Menuruni Lereng (Kesadaran)</button>' +
+          '</div>' +
+          '<div class="slider-group">' +
+          '<div class="slider-label-row"><label for="sis-phase-slider">GESER GARIS WAKTU SIKLUS SISYPHUS (0% - 100%)</label><span class="font-mono-code">' + p + '%</span></div>' +
+          '<input type="range" id="sis-phase-slider" min="0" max="100" value="' + p + '">' +
+          '</div>' +
+          '<p style="font-size:0.88rem; color:var(--text-secondary);"><strong>Tafsir Tekstual:</strong> ' + note + '</p>';
+
+        document.getElementById('sis-phase-slider').addEventListener('input', function (e) {
+          sisyphusPhase = parseInt(e.target.value, 10);
+          renderSisyphusLab();
+        });
+
+        labControlsContainer.querySelectorAll('[data-sis-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sisyphusPhase = parseInt(btn.getAttribute('data-sis-preset'), 10);
+            renderSisyphusLab();
+          });
+        });
+      }
+
+      function renderSolidarityLab() {
+        let bridgeStroke = 'var(--accent)';
+        let status1 = 'TERHUBUNG (SOLIDARITAS)';
+        let status2 = 'LA MESURE (MENJAGA BATAS)';
+        let status3 = 'MENOLAK PEMBUNUHAN';
+        let desc = 'Pemberontakan sejati menetapkan batas: ia menuntut martabat bagi dirinya sekaligus bagi orang lain. "Aku memberontak, maka kita ada" (L\'Homme révolté, 1951).';
+
+        if (solidarityMode === 'solipsism') {
+          bridgeStroke = 'var(--border-subtle)';
+          status1 = 'TERPUTUS (NIHILISME PASIF)';
+          status2 = 'ABSENSI ETIKA BERSAMA';
+          status3 = 'INDIFFERENCE (ACUH)';
+          desc = 'Jika berhenti pada keterasingan individu semata tanpa melangkah ke solidaritas, manusia jatuh ke dalam kelumpuhan moral terhadap penderitaan sesama.';
+        } else if (solidarityMode === 'totality') {
+          bridgeStroke = 'var(--text-primary)';
+          status1 = ' DISTORSI IDEOLOGIS';
+          status2 = 'MELANGGAR LA MESURE';
+          status3 = 'TEROR RASIONAL / TIRANI';
+          desc = 'Ketika pemberontakan melupakan batas kemanusiaan (La Mesure) dan mengklaim tujuan sejarah mutlak, ia berkhianat pada asal-usulnya dan melegitimasi kamp konsentrasi.';
+        }
+
+        labTeleL1.textContent = 'RELASI ANTAR-SUBJEK';
+        labTeleV1.textContent = status1;
+        labTeleL2.textContent = 'PRINSIP PEMBATAS';
+        labTeleV2.textContent = status2;
+        labTeleL3.textContent = 'KONSEKUENSI POLITIS';
+        labTeleV3.textContent = status3;
+
+        labSvgContainer.innerHTML =
+          '<svg width="640" height="310" viewBox="0 0 640 310" role="img" aria-label="Diagram Jaringan Transisi dari Kesadaran Individu Menuju Solidaritas Kolektif">' +
+          '<rect width="640" height="310" fill="var(--bg-primary)"/>' +
+          '<line x1="160" y1="155" x2="480" y2="155" stroke="' + bridgeStroke + '" stroke-width="4" ' + (solidarityMode === 'solipsism' ? 'stroke-dasharray="6 6"' : '') + '/>' +
+          '<!-- Simpul Kiri: Subjek Individu -->' +
+          '<rect x="55" y="110" width="160" height="90" fill="var(--bg-secondary)" stroke="var(--border-strong)" stroke-width="2"/>' +
+          '<text x="135" y="148" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">SUBJEK INDIVIDU</text>' +
+          '<text x="135" y="168" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="9">"Je me révolte..."</text>' +
+          '<!-- Simpul Tengah: La Mesure -->' +
+          '<rect x="255" y="122" width="130" height="66" fill="var(--bg-elevated)" stroke="' + bridgeStroke + '" stroke-width="2"/>' +
+          '<text x="320" y="152" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">LA MESURE</text>' +
+          '<text x="320" y="168" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="9">Etika Batas</text>' +
+          '<!-- Simpul Kanan: Komunitas Manusia -->' +
+          '<rect x="425" y="110" width="160" height="90" fill="var(--bg-secondary)" stroke="var(--border-strong)" stroke-width="2"/>' +
+          '<text x="505" y="148" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">SOLIDARITAS KITA</text>' +
+          '<text x="505" y="168" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="9">"...donc nous sommes"</text>' +
+          '<text x="320" y="265" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">STATUS: ' + status1 + ' // ' + status2 + '</text>' +
+          '</svg>';
+
+        labControlsContainer.innerHTML =
+          '<div class="font-mono-code text-muted">PILIH MODEL ORIENTASI SOSIAL UNTUK DIUJI:</div>' +
+          '<div class="chip-grid">' +
+          '<button type="button" class="chip-toggle" data-sol-mode="solipsism" aria-pressed="' + (solidarityMode === 'solipsism') + '"><span>01. Solipsisme Nihilistik</span><span class="font-mono-code">[TERISOLASI]</span></button>' +
+          '<button type="button" class="chip-toggle" data-sol-mode="mesure" aria-pressed="' + (solidarityMode === 'mesure') + '"><span>02. Pemberontakan &amp; La Mesure</span><span class="font-mono-code">[OTENTIK]</span></button>' +
+          '<button type="button" class="chip-toggle" data-sol-mode="totality" aria-pressed="' + (solidarityMode === 'totality') + '"><span>03. Totalitarianisme Ideologis</span><span class="font-mono-code">[MELAMPAUI BATAS]</span></button>' +
+          '</div>' +
+          '<p style="font-size:0.88rem; color:var(--text-secondary);"><strong>Analisis L\'Homme révolté (1951):</strong> ' + desc + '</p>';
+
+        labControlsContainer.querySelectorAll('[data-sol-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            solidarityMode = btn.getAttribute('data-sol-mode');
+            renderSolidarityLab();
+          });
+        });
+      }
+
+      function renderActiveLab() {
+        updateLabMeta(activeLabKey);
+        if (activeLabKey === 'triad') {
+          renderTriadLab();
+        } else if (activeLabKey === 'pillars') {
+          renderPillarsLab();
+        } else if (activeLabKey === 'sisyphus') {
+          renderSisyphusLab();
+        } else if (activeLabKey === 'solidarity') {
+          renderSolidarityLab();
+        }
+      }
+
+      const labTabs = document.querySelectorAll('.tab-btn-swiss');
+      const labPanel = document.getElementById('panel-absurd-lab');
+
+      labTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          labTabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+          labPanel.setAttribute('aria-labelledby', tab.id);
+          activeLabKey = tab.getAttribute('data-lab');
+          renderActiveLab();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. SEKSI 02 (#tiga-konsekuensi): EKSPLORATOR 5 ARKETIPE MANUSIA ABSURD
+         ---------------------------------------------------------------------- */
+      const ARCHETYPES = [
+        {
+          code: 'ARKETIPE 01 // DON JUANISME',
+          title: 'Don Juan: Etika Kuantitas tanpa Ilusi Keabadian',
+          source: 'Le Mythe de Sisyphe, Bab II ("Le Don Juanisme"), hlm. 97-106',
+          ethos: 'Berbeda dari pencinta romantis yang menuntut satu cinta berbalut janji keabadian metafisik, Don Juan mencintai dengan kesadaran penuh bahwa setiap momen bersifat fana. Ia tidak mengoleksi secara dingin, melainkan menghabiskan dirinya dengan intensitas penuh pada setiap perjumpaan.',
+          maxim: '"Apa yang tampak sebagai kesedihan bagi orang yang mengharapkan keabadian, bagi Don Juan justru merupakan pembebasan menuju kehadiran penuh."'
+        },
+        {
+          code: 'ARKETIPE 02 // LA COMEDIE',
+          title: 'Sang Aktor (L\'Acteur): Menguasai Waktu yang Fana',
+          source: 'Le Mythe de Sisyphe, Bab II ("La Comédie"), hlm. 107-116',
+          ethos: 'Di atas panggung selama tiga jam, sang aktor menghidupkan dan mematikan berbagai takdir manusia. Kemuliaannya adalah kemuliaan yang paling fana karena tidak meninggalkan warisan abadi setelah tirai turun, namun justru karena itu ia mengintensifkan kualitas kehadiran kini-dan-di-sini.',
+          maxim: '"Menjelajahi berabad-abad dan ratusan jiwa dalam tubuh yang konkret: itulah kebajikan absurd sang aktor."'
+        },
+        {
+          code: 'ARKETIPE 03 // LA CONQUETE',
+          title: 'Sang Penakluk (Le Conquérant): Memilih Aksi di Dalam Sejarah',
+          source: 'Le Mythe de Sisyphe, Bab II ("La Conquête"), hlm. 117-126',
+          ethos: 'Sang penakluk atau pejuang solidaritas tahu bahwa tidak ada kemenangan sejarah yang bersifat kekal dan semua peradaban kelak menjadi debu. Namun ia tetap memilih sejarah, perjuangan bersama manusia, dan keberpihakan konkret dibanding kontemplasi surga yang abstrak.',
+          maxim: '"Antara sejarah dan keabadian, saya memilih sejarah karena saya menyukai kepastian akan apa yang saya miliki."'
+        },
+        {
+          code: 'ARKETIPE 04 // LA CREATION ABSURDE',
+          title: 'Sang Pencipta: Menciptakan Dunia Tandingan Tanpa Dogma',
+          source: 'Le Mythe de Sisyphe, Bab III ("Philosophie et Roman"), hlm. 127-158',
+          ethos: 'Karya seni absurd (seperti novel-novel Dostoevsky dan Kafka) tidak bertujuan menjelaskan rahasia semesta lewat tesis moral, melainkan mendeskripsikan dan menggandakan pengalaman hidup. Mencipta berarti memberi bentuk pada pemberontakan manusia.',
+          maxim: '"Mencipta berarti hidup dua kali (Créer, c\'est vivre deux fois). Karya seni adalah kematian suatu pengalaman yang diubah menjadi kesadaran."'
+        },
+        {
+          code: 'ARKETIPE 05 // LE HEROS ABSURDE',
+          title: 'Sisyphus: Proletar Para Dewa yang Tak Terkalahkan',
+          source: 'Le Mythe de Sisyphe, Bab IV ("Le Mythe de Sisyphe"), hlm. 161-168',
+          ethos: 'Melalui kebenciannya pada kematian, kecintaannya pada kehidupan bumi, dan penghinaannya terhadap tirani dewa, Sisyphus mewakili setiap pekerja dan manusia modern. Takdirnya menjadi miliknya sendiri begitu ia menyadarinya tanpa ratapan.',
+          maxim: '"Tidak ada takdir yang tidak dapat diatasi melalui penghinaan yang jernih (Il n\'y a pas de destin qui ne se surmonte par le mépris)."'
+        }
+      ];
+
+      const archBtns = document.querySelectorAll('.archetype-btn');
+      const archDetailPanel = document.getElementById('archetype-detail-panel');
+
+      function renderArchetype(idx) {
+        const a = ARCHETYPES[idx];
+        archDetailPanel.innerHTML =
+          '<div>' +
+          '<span class="font-mono-code" style="color:var(--accent);">' + a.code + '</span>' +
+          '<h3 style="margin-top:var(--space-2); font-size:1.35rem;">' + a.title + '</h3>' +
+          '<p style="margin-top:var(--space-3); font-size:0.94rem; color:var(--text-secondary);">' + a.ethos + '</p>' +
+          '</div>' +
+          '<div class="citation-card">' +
+          '<span class="font-mono-code" style="color:var(--accent);">INTISARI TEKSTUAL</span>' +
+          '<blockquote class="quote-editorial">' + a.maxim + '</blockquote>' +
+          '<span class="font-mono-code text-muted">' + a.source + '</span>' +
+          '</div>';
+      }
+
+      archBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          archBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+          btn.setAttribute('aria-selected', 'true');
+          renderArchetype(parseInt(btn.getAttribute('data-arch-idx'), 10));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. SEKSI 03 (#spektrum-pemikir): MATRIKS KOMPARASI 5 PEMIKIR
+         ---------------------------------------------------------------------- */
+      const THINKER_COMPARISON = [
+        {
+          name: 'Søren Kierkegaard',
+          years: '1813 - 1855',
+          work: 'Frygt og Bæven (Fear and Trembling, 1843)',
+          isCamus: false,
+          origin: 'Paradoks antara iman subjektif yang tak terbatas dan keterbatasan rasio objektif manusia di hadapan Tuhan.',
+          hope: 'Menerima transendensi melalui "Lompatan Iman" (Ksatria Iman seperti Abraham) yang menangguhkan etika universal.',
+          ethics: 'Ketaatan eksistensial-religius di hadapan Yang Absolut ("melalui kekuatan yang absurd").',
+          critique: 'Dikritik Camus dalam Sisyphe (hlm. 57-61) sebagai bentuk "bunuh diri filosofis" karena mendewakan yang irasional demi pelipur lara.'
+        },
+        {
+          name: 'Friedrich Nietzsche',
+          years: '1844 - 1900',
+          work: 'Die fröhliche Wissenschaft (1882, §341)',
+          isCamus: false,
+          origin: 'Runtuhnya nilai-nilai metafisik dan moralitas tradisional ("Kematian Tuhan") yang mengancam manusia dengan nihilisme pasif.',
+          hope: 'Menolak dunia seberang; menggantinya dengan Amor Fati (cinta pada takdir) dan afirmasi Kembalinya Segala Sesuatu Secara Abadi.',
+          ethics: 'Transvaluasi segala nilai; penciptaan nilai baru secara artistik dan afirmatif oleh Übermensch.',
+          critique: 'Dianalisis Camus dalam L\'Homme révolté (Bab II): afirmasi total atas nasib tanpa batas berisiko membenarkan ketidakadilan dunia apa adanya.'
+        },
+        {
+          name: 'Jean-Paul Sartre',
+          years: '1905 - 1980',
+          work: 'L\'Être et le Néant (1943) & La Nausée (1938)',
+          isCamus: false,
+          origin: 'Kontingensi radikal keberadaan (keberadaan mendahului esensi): segala sesuatu hadir tanpa alasan niscaya (memicu rasa muak / la nausée).',
+          hope: 'Ateis tegas; menolak determinisme maupun sifat manusia yang sudah jadi sebelum bertindak.',
+          ethics: 'Manusia dikutuk untuk bebas: kita wajib menciptakan makna dan esensi diri melalui proyek tindakan dan keterlibatan historis.',
+          critique: 'Berbeda dari Camus: Sartre menuntut konstruksi proyek masa depan dan komitmen politik total, sedangkan Camus menekankan etika batas (La Mesure).'
+        },
+        {
+          name: 'Albert Camus',
+          years: '1913 - 1960',
+          work: 'Le Mythe de Sisyphe (1942) & L\'Homme révolté (1951)',
+          isCamus: true,
+          origin: 'Benturan relasional antara kerinduan manusia akan kejelasan rasional dan kebisuan dunia yang tidak rasional.',
+          hope: 'Menolak baik lompatan iman religius maupun agama sejarah sekuler; hidup tanpa harapan ilusoris namun bukan berarti putus asa.',
+          ethics: 'Tiga konsekuensi (Pemberontakan, Kebebasan, Gairah) yang diperluas menjadi solidaritas kemanusiaan ("Aku memberontak, maka kita ada").',
+          critique: 'Posisi jangkar arsip ini: menjaga ketegangan jujur tanpa melarikan diri ke dogma mistis maupun teror rasional.'
+        },
+        {
+          name: 'Thomas Nagel',
+          years: '1937 - Sekarang',
+          work: '"The Absurd" (Journal of Philosophy, 1971)',
+          isCamus: false,
+          origin: 'Benturan di dalam kognisi manusia sendiri: antara keseriusan subjektif kita menjalani hidup dan kemampuan kita mengambil jarak objektif (sub specie aeternitatis).',
+          hope: 'Kita tidak perlu mencari pembenaran kosmis eksternal karena keraguan objektif adalah bagian alami dari kecerdasan reflektif manusia.',
+          ethics: 'Ironi filosofis: mengakui kerentanan segala klaim keseriusan kita tanpa kemarahan dramatis.',
+          critique: 'Mengkritik nada heroik dan kemarahan Camus: bagi Nagel, dunia tidak berutang makna pada kita, sehingga respons terbaik bukanlah cemooh melainkan ironi.'
+        }
+      ];
+
+      let activeDimension = 'origin';
+      const dimButtons = document.querySelectorAll('[data-dim-key]');
+      const thinkerContainer = document.getElementById('thinker-matrix-container');
+
+      const DIM_LABELS = {
+        origin: '01. SUMBER ABSURDITAS',
+        hope: '02. SIKAP ATAS TRANSENDENSI',
+        ethics: '03. KONSTRUKSI NILAI ETIS',
+        critique: '04. KRITIK SILANG & POSISI'
+      };
+
+      function renderThinkerMatrix() {
+        let html = '';
+        THINKER_COMPARISON.forEach(function (t) {
+          html +=
+            '<article class="thinker-col ' + (t.isCamus ? 'camus-highlight' : '') + '">' +
+            '<div>' +
+            '<span class="font-mono-code" style="color:' + (t.isCamus ? 'var(--accent)' : 'var(--text-secondary)') + ';">' + t.years + (t.isCamus ? ' // FOKUS UTAMA' : '') + '</span>' +
+            '<h3 style="margin-top:var(--space-1); font-size:1.18rem;">' + t.name + '</h3>' +
+            '<div class="font-mono-code text-muted" style="margin-top:0.2rem; font-size:0.7rem;">' + t.work + '</div>' +
+            '</div>' +
+            '<div style="border-top:1px solid var(--border-subtle); padding-top:var(--space-3);">' +
+            '<span class="font-mono-code" style="color:var(--accent); font-size:0.7rem;">' + DIM_LABELS[activeDimension] + '</span>' +
+            '<p style="margin-top:var(--space-2); font-size:0.88rem;">' + t[activeDimension] + '</p>' +
+            '</div>' +
+            '</article>';
+        });
+        thinkerContainer.innerHTML = html;
+      }
+
+      dimButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dimButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          activeDimension = btn.getAttribute('data-dim-key');
+          renderThinkerMatrix();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. SEKSI 04 (#simulasi-respons): 4 SKENARIO KRISIS MAKNA & EVALUASI
+         ---------------------------------------------------------------------- */
+      const CRISIS_SCENARIOS = [
+        {
+          code: '[KASUS-01] // SOLIDARITAS DI TENGAH EPIDEMI (LA PESTE, 1947)',
+          title: 'Dokter Bernard Rieux & Wabah Tanpa Kemenangan Final',
+          desc: 'Kota Oran dikarantina total akibat wabah sampar mematikan. Serum medis sering gagal dan setiap kemenangan atas penyakit hanya bersifat sementara. Sebagai tenaga medis, kamu menyadari bahwa secara kosmis kematian akan selalu menang pada akhirnya.',
+          prompt: 'Mengapa dan bagaimana seseorang terus merawat sesama ketika tidak ada jaminan kemenangan final maupun pahala transenden?',
+          choices: [
+            {
+              stance: 'Pemberontakan Absurd (Sikap dr. Rieux)',
+              label: 'Lakukan pekerjaan medis dengan kesopanan jujur (l\'honnêteté) demi mengurangi penderitaan konkret saat ini, tanpa ilusi heroisme.',
+              analysis: 'Selaras penuh dengan Camus dalam La Peste (Bagian II & IV): "Tidak ada yang heroik dalam hal ini. Ini soal kejujuran: yakni melakukan pekerjaannya dengan baik" untuk menolak bersekutu dengan kekuatan penghancur.'
+            },
+            {
+              stance: 'Pelarian Dogmatis (Sikap Kotbah Awal Paneloux)',
+              label: 'Tafsirkan wabah sebagai hukuman ilahi yang adil dan minta warga menyerahkan diri sepenuhnya pada kehendak takdir.',
+              analysis: 'Dikritik Camus sebagai bentuk kepasrahan yang membenarkan penderitaan anak tak berdosa. Ketika melihat anak hakim Othon sekarat, dr. Rieux menolak mencintai ciptaan di mana anak-anak disiksa.'
+            },
+            {
+              stance: 'Nihilisme Pasif & Sinisme (Sikap Awal Cottard)',
+              label: 'Manfaatkan kekacauan karantina untuk keuntungan pribadi karena pada akhirnya semua warga akan mati.',
+              analysis: 'Jatuh ke dalam nihilisme egois yang menyangkal ikatan solidaritas manusia. Mengubah ketiadaan makna kosmis menjadi izin untuk mengabaikan penderitaan sesama.'
+            },
+            {
+              stance: 'Ironi Reflektif (Perspektif Thomas Nagel)',
+              label: 'Jalankan tugas medis dengan tenang sambil menyadari ironi bahwa segala upaya serius kita hanyalah titik kecil dalam skala semesta.',
+              analysis: 'Menjaga jarak kognitif yang sehat tanpa heroisme tragis (Nagel, 1971), meski kurang menonjolkan urgensi pemberontakan kolektif yang ditekankan Camus.'
+            }
+          ]
+        },
+        {
+          code: '[KASUS-02] // KEJUJURAN RADIKAL & TEATER SOSIAL (L\'ETRANGER, 1942)',
+          title: 'Pengadilan Meursault & Tuntutan Air Mata Konformitas',
+          desc: 'Di ruang sidang, jaksa dan masyarakat lebih menghukum terdakwa bukan semata karena perbuatannya, melainkan karena ia menolak berpura-pura menangis secara teatrikal di pemakaman ibunya dan menolak mengucapkan penyesalan normatif yang tidak ia rasakan.',
+          prompt: 'Bagaimana manusia absurd bersikap ketika masyarakat menuntut kebohongan emosional demi kenyamanan moral kolektif?',
+          choices: [
+            {
+              stance: 'Ketulusan Absurd (Sikap Meursault)',
+              label: 'Tolak mengatakan lebih dari apa yang sungguh dirasakan; jaga kejujuran terhadap pengalaman indrawi dan batin sekalipun diasingkan.',
+              analysis: 'Dalam Kata Pengantar edisi Amerika L\'Étranger (1955), Camus menulis: "Meursault menolak berbohong. Berbohong bukan hanya mengatakan apa yang tidak ada, tetapi terutama mengatakan lebih dari yang sebenarnya kita rasakan."'
+            },
+            {
+              stance: 'Konformitas Teatrikal (Kenyamanan Borjuis)',
+              label: 'Tampilkan tangisan dan retorika penyesalan palsu sesuai naskah yang diharapkan pengadilan agar hukuman diringankan.',
+              analysis: 'Menyelamatkan diri secara pragmatis, namun menurut analisis Camus berarti tunduk pada kepalsuan "permainan sosial" dan mengkhianati kejujuran kesadaran (lucidité).'
+            },
+            {
+              stance: 'Lompatan Tobat Terpaksa (Desakan Rohaniwan Penjara)',
+              label: 'Serahkan beban rasa bersalah pada pengampunan supranatural di sel tahanan demi menenangkan kecemasan akan eksekusi.',
+              analysis: 'Ditolak secara eksplosif oleh Meursault di bab terakhir L\'Étranger: ia memilih kepastian hidupnya yang fana dan membuka dirinya pada "ketidakpedulian dunia yang lembut" (la tendre indifférence du monde).'
+            },
+            {
+              stance: 'Konstruksi Proyek Sosial (Perspektif Sartrean)',
+              label: 'Gunakan panggung pengadilan untuk mendeklarasikan manifesto politik yang mendefinisikan ulang peran terdakwa dalam sejarah.',
+              analysis: 'Pendekatan eksistensialis proyek, namun berbeda dari Meursault yang justru mempertahankan kesederhanaan pengalaman konkret tanpa klaim ideologis.'
+            }
+          ]
+        },
+        {
+          code: '[KASUS-03] // KERUNTUHAN DEKOR & ALIENASI MODERN (SISYPHE, 1942)',
+          title: 'Irama Mekanis Korporat & Bangkitnya Pertanyaan "Mengapa"',
+          desc: 'Selama bertahun-tahun kamu menjalani ritme identik: "Bangun, kereta pagi, empat jam di balik layar, makan siang, empat jam rapat, tidur, dalam irama Senin hingga Sabtu." Tiba-tiba pada suatu sore, seluruh dekor rutinitas itu terasa asing dan muncul pertanyaan tajam: "Untuk apa semua ini?"',
+          prompt: 'Tindakan apa yang mengubah keterasingan mendadak tersebut menjadi kebebasan absurd?',
+          choices: [
+            {
+              stance: 'Kebangkitan Kesadaran (L\'Éveil de la Conscience)',
+              label: 'Pelihara kejernihan pertanyaan "mengapa" tersebut: lepaskan ilusi bahwa jabatan adalah tujuan abadi, dan jalani hidup dengan kedaulatan penuh saat ini.',
+              analysis: 'Tepat seperti uraian Camus pada Bab I ("Les Murs Absurdes", hlm. 27): keletihan mekanis yang melahirkan pertanyaan "mengapa" adalah titik awal gerakan kesadaran yang membebaskan manusia dari perbudakan masa depan.'
+            },
+            {
+              stance: 'Anestesi Distraksi (Kembali Tidur Mekanis)',
+              label: 'Tenggelamkan kegelisahan itu dengan lembur tambahan, konsumsi hiburan tanpa henti, dan obsesi target tahun depan.',
+              analysis: 'Memilih kembali ke dalam "tidur sehari-hari" sebelum kesadaran bangkit. Menunda konfrontasi dengan realitas kefanaan manusia.'
+            },
+            {
+              stance: 'Mistisisme Produktivitas Baru',
+              label: 'Anggap algoritma pasar dan budaya kerja korporat sebagai takdir suci yang pasti memberikan keselamatan hidup jika dipatuhi buta.',
+              analysis: 'Bentuk modern dari bunuh diri filosofis: menggantikan keheningan dunia dengan berhala baru agar tidak perlu menanggung beban kebebasan.'
+            },
+            {
+              stance: 'Penarikan Diri Apatis',
+              label: 'Berhenti peduli pada kualitas karya maupun relasi manusia karena semua pencapaian akan terlupakan oleh waktu.',
+              analysis: 'Keliru menyamakan ketiadaan makna abadi dengan ketiadaan nilai hidup saat ini. Padahal bagi Camus, ketiadaan masa depan abadi justru melipatgandakan nilai kehadiran kini.'
+            }
+          ]
+        },
+        {
+          code: '[KASUS-04] // ETIKA BATAS & REVOLUSI (L\'HOMME REVOLTE, 1951)',
+          title: 'Dilema Kekerasan Politik Demi Utopia Masa Depan',
+          desc: 'Sebuah gerakan perlawanan menuntutmu menyetujui pengorbanan nyawa warga sipil tak bersalah hari ini dengan alasan bahwa tindakan keras tersebut akan mempercepat terwujudnya masyarakat sempurna tanpa penindasan lima puluh tahun mendatang.',
+          prompt: 'Di mana letak garis batas antara pemberontakan yang sah dan kejahatan terorganisir?',
+          choices: [
+            {
+              stance: 'Etika Batas / La Mesure (Sikap Camus & Kaliayev)',
+              label: 'Tolak mengorbankan manusia konkret yang hidup hari ini demi janji surga sejarah yang abstrak di masa depan.',
+              analysis: 'Inti argumen L\'Homme révolté (Bab V, "La Pensée de midi"): tujuan tidak menghalalkan segala cara; justru cara yang kita gunakan menentukan wajah tujuan itu. Memberontak berarti menjaga batas (La Mesure).'
+            },
+            {
+              stance: 'Historisisme Absolut (Revolusi Tanpa Batas)',
+              label: 'Setujui pengorbanan warga sipil karena sejarah adalah hakim tertinggi dan hasil akhir akan membenarkan kekerasan hari ini.',
+              analysis: 'Dikecam keras oleh Camus sebagai "pembunuhan rasional" yang mengubah pemberontak menjadi algojo birokratis atas nama masa depan yang belum ada.'
+            },
+            {
+              stance: 'Pasifisme Absolut Tanpa Perlawanan',
+              label: 'Tolak segala bentuk perlawanan terhadap tirani dan biarkan penindasan berlangsung agar tangan pribadi tetap bersih.',
+              analysis: 'Camus menolak kepasrahan borjuis yang membiarkan algojo merajalela; pemberontakan tetap wajib melawan ketidakadilan, tetapi tanpa memutlakkan hak untuk membunuh.'
+            },
+            {
+              stance: 'Sinisme Realpolitik Murni',
+              label: 'Dukung pihak mana pun yang memiliki kekuatan militer terbesar karena moralitas hanyalah ilusi kaum lemah.',
+              analysis: 'Jatuh ke dalam nihilisme kekuasaan yang dibahas Camus pada bagian "Pemberontakan Sejarah", di mana kegagalan memahami nilai berakhir pada pemujaan kekuatan buta.'
+            }
+          ]
+        }
+      ];
+
+      let currentCrisisIdx = 0;
+      let selectedCrisisChoice = 0;
+
+      const crisisCodeEl = document.getElementById('crisis-code');
+      const crisisTitleEl = document.getElementById('crisis-title');
+      const crisisDescEl = document.getElementById('crisis-desc');
+      const crisisPromptEl = document.getElementById('crisis-prompt');
+      const crisisChoicesBox = document.getElementById('crisis-choices-container');
+      const crisisMatrixBox = document.getElementById('crisis-matrix-output');
+      const crisisStepBtns = document.querySelectorAll('[data-crisis-idx]');
+
+      function renderCrisisSimulator() {
+        const c = CRISIS_SCENARIOS[currentCrisisIdx];
+        crisisCodeEl.textContent = c.code;
+        crisisTitleEl.textContent = c.title;
+        crisisDescEl.textContent = c.desc;
+        crisisPromptEl.textContent = c.prompt;
+
+        let choicesHtml = '';
+        c.choices.forEach(function (ch, idx) {
+          const isPressed = idx === selectedCrisisChoice;
+          choicesHtml +=
+            '<button type="button" class="dilemma-choice-btn" data-c-choice="' + idx + '" aria-pressed="' + isPressed + '">' +
+            '<span class="font-mono-code" style="color:' + (isPressed ? 'var(--accent)' : 'var(--text-secondary)') + ';">JALUR 0' + (idx + 1) + ' // ' + ch.stance.toUpperCase() + '</span>' +
+            '<span style="font-weight:600; font-size:0.94rem;">' + ch.label + '</span>' +
+            '</button>';
+        });
+        crisisChoicesBox.innerHTML = choicesHtml;
+
+        crisisChoicesBox.querySelectorAll('[data-c-choice]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedCrisisChoice = parseInt(btn.getAttribute('data-c-choice'), 10);
+            renderCrisisSimulator();
+          });
+        });
+
+        let matrixHtml = '';
+        c.choices.forEach(function (ch, idx) {
+          const isActive = idx === selectedCrisisChoice;
+          matrixHtml +=
+            '<div class="matrix-col ' + (isActive ? 'active-school' : '') + '">' +
+            '<div class="font-mono-code" style="color:' + (isActive ? 'var(--accent)' : 'var(--text-secondary)') + ';">' +
+            (isActive ? '[PILIHAN AKTIF] // ' : '') + ch.stance.toUpperCase() +
+            '</div>' +
+            '<h4 style="font-size:1rem;">Evaluasi Filosofis</h4>' +
+            '<p style="font-size:0.86rem; color:var(--text-secondary);">' + ch.analysis + '</p>' +
+            '</div>';
+        });
+        crisisMatrixBox.innerHTML = matrixHtml;
+      }
+
+      crisisStepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          crisisStepBtns.forEach(function (b) { b.removeAttribute('aria-current'); });
+          btn.setAttribute('aria-current', 'step');
+          currentCrisisIdx = parseInt(btn.getAttribute('data-crisis-idx'), 10);
+          selectedCrisisChoice = 0;
+          renderCrisisSimulator();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SEKSI 05 (#pustaka-absurd): KATALOG PUSTAKA PRIMER & STATUS UI R-27
+         ---------------------------------------------------------------------- */
+      const ABSURD_SOURCES = [
+        {
+          id: 'ABS-REF-01',
+          author: 'Albert Camus',
+          work: 'Le Mythe de Sisyphe: Essai sur l\'absurde',
+          year: '1942 (Gallimard)',
+          category: 'Siklus Absurd Camus',
+          locator: 'Bab I - IV & Lampiran Kafka (hlm. 15 - 188)',
+          summary: 'Naskah fondasi absurdisme: membedah persamaan konfrontasi absurd, menolak bunuh diri fisik maupun filosofis, serta merumuskan 3 konsekuensi nilai (Pemberontakan, Kebebasan, Gairah) dan 4 arketipe manusia absurd.'
+        },
+        {
+          id: 'ABS-REF-02',
+          author: 'Albert Camus',
+          work: 'L\'Étranger (Orang Asing)',
+          year: '1942 (Gallimard)',
+          category: 'Siklus Absurd Camus',
+          locator: 'Bagian I & Bagian II (Bab 5: Konfrontasi Sel)',
+          summary: 'Penggambaran naratif kesadaran absurd melalui tokoh Meursault yang menolak berbohong demi konvensi moral masyarakat dan menemukan kedamaian dalam "ketidakpedulian dunia yang lembut".'
+        },
+        {
+          id: 'ABS-REF-03',
+          author: 'Albert Camus',
+          work: 'Caligula & Le Malentendu',
+          year: '1944 (Gallimard)',
+          category: 'Siklus Absurd Camus',
+          locator: 'Babak I - IV (Tragedi Teater Siklus Absurd)',
+          summary: 'Eksplorasi dramatis tentang apa yang terjadi ketika kesadaran akan absurditas ("Manusia mati dan mereka tidak bahagia") ditarik ke logika kekuasaan destruktif tanpa solidaritas.'
+        },
+        {
+          id: 'ABS-REF-04',
+          author: 'Albert Camus',
+          work: 'La Peste (Sampar)',
+          year: '1947 (Gallimard)',
+          category: 'Siklus Pemberontakan Camus',
+          locator: 'Bagian II & Bagian IV (Dialog Rieux & Tarrou)',
+          summary: 'Transisi dari keterasingan soliter menuju solidaritas kolektif: perjuangan dokter Bernard Rieux melawan wabah tanpa akhir atas dasar kejujuran profesi (l\'honnêteté) dan kasih sayang konkret.'
+        },
+        {
+          id: 'ABS-REF-05',
+          author: 'Albert Camus',
+          work: 'L\'Homme révolté (Manusia Pemberontak)',
+          year: '1951 (Gallimard)',
+          category: 'Siklus Pemberontakan Camus',
+          locator: 'Bab I (hlm. 36) & Bab V ("La Pensée de midi")',
+          summary: 'Merumuskan aksioma "Je me révolte, donc nous sommes" dan etika batas (La Mesure) untuk mengkritik nihilisme serta teror ideologis revolusi totaliter.'
+        },
+        {
+          id: 'ABS-REF-06',
+          author: 'Søren Kierkegaard (Johannes de Silentio)',
+          work: 'Frygt og Bæven (Fear and Trembling)',
+          year: '1843 (Kopenhagen)',
+          category: 'Prekursor & Kontemporer',
+          locator: 'Problemata I - III (Ksatria Iman vs Ksatria Kepasrahan)',
+          summary: 'Memperkenalkan kategori "Yang Absurd" dalam kerangka iman religius: bagaimana Abraham melampaui etika universal melalui lompatan iman paradoksal.'
+        },
+        {
+          id: 'ABS-REF-07',
+          author: 'Jean-Paul Sartre',
+          work: 'La Nausée (1938) & Explication de L\'Étranger (1943)',
+          year: '1938 & 1943 (Gallimard)',
+          category: 'Prekursor & Kontemporer',
+          locator: 'Situations I (Analisis atas Camus) & Catatan Harian Roquentin',
+          summary: 'Membedakan kontingensi eksistensial (keberadaan mendahului esensi) dari pengertian Camus tentang "Yang Absurd" sebagai keterbelahan antara manusia dan dunia.'
+        },
+        {
+          id: 'ABS-REF-08',
+          author: 'Thomas Nagel',
+          work: '"The Absurd" (The Journal of Philosophy)',
+          year: '1971 (Vol. 68, No. 20)',
+          category: 'Kritik Analitik',
+          locator: 'Halaman 716 - 727 (Jurnal Akademik)',
+          summary: 'Tanggapan filsafat analitik terhadap Camus: berargumen bahwa absurditas berasal dari benturan internal antara keseriusan subjektif dan pandangan objektif (sub specie aeternitatis), dengan solusi berupa ironi.'
+        }
+      ];
+
+      const ledgerContainer = document.getElementById('archive-ledger-container');
+      const searchInput = document.getElementById('archive-search-input');
+      const categorySelect = document.getElementById('archive-category-select');
+
+      function renderArchiveNormal() {
+        const query = searchInput.value.trim().toLowerCase();
+        const catFilter = categorySelect.value;
+
+        const filtered = ABSURD_SOURCES.filter(function (item) {
+          const matchCat = catFilter === 'ALL' || item.category === catFilter;
+          const matchQuery = !query ||
+            item.author.toLowerCase().indexOf(query) !== -1 ||
+            item.work.toLowerCase().indexOf(query) !== -1 ||
+            item.summary.toLowerCase().indexOf(query) !== -1 ||
+            item.locator.toLowerCase().indexOf(query) !== -1;
+          return matchCat && matchQuery;
+        });
+
+        // Empty State (R-27)
+        if (filtered.length === 0) {
+          ledgerContainer.innerHTML =
+            '<div class="state-banner">' +
+            '<span class="font-mono-code" style="color:var(--accent);">[STATUS: ARSIP KOSONG // EMPTY STATE R-27]</span>' +
+            '<h3>Tidak Ditemukan Naskah Primer yang Sesuai</h3>' +
+            '<p class="text-muted">Tidak ada entri katalog yang cocok dengan kata kunci atau filter kelompok naskah tersebut.</p>' +
+            '<button type="button" class="btn-swiss btn-swiss-primary" id="empty-reset-btn">Tampilkan Seluruh Katalog (8 Naskah)</button>' +
+            '</div>';
+
+          document.getElementById('empty-reset-btn').addEventListener('click', function () {
+            searchInput.value = '';
+            categorySelect.value = 'ALL';
+            renderArchiveNormal();
+          });
+          return;
+        }
+
+        let html =
+          '<div class="ledger-row ledger-header">' +
+          '<div class="ledger-cell">KODE INDEKS</div>' +
+          '<div class="ledger-cell">PENULIS &amp; NASKAH ASLI</div>' +
+          '<div class="ledger-cell">KELOMPOK &amp; LOKATOR</div>' +
+          '<div class="ledger-cell">INTISARI ARGUMEN &amp; NILAI</div>' +
+          '</div>';
+
+        filtered.forEach(function (item) {
+          html +=
+            '<div class="ledger-row">' +
+            '<div class="ledger-cell"><span class="font-mono-code" style="color:var(--accent);">' + item.id + '</span></div>' +
+            '<div class="ledger-cell"><strong>' + item.author + '</strong><span style="font-style:italic; font-size:0.95rem;">' + item.work + '</span><span class="font-mono-code text-muted">' + item.year + '</span></div>' +
+            '<div class="ledger-cell"><span class="font-mono-code">' + item.category + '</span><span class="font-mono-code text-muted">' + item.locator + '</span></div>' +
+            '<div class="ledger-cell"><span style="font-size:0.9rem;">' + item.summary + '</span></div>' +
+            '</div>';
+        });
+
+        ledgerContainer.innerHTML = html;
+      }
+
+      // Loading State (R-27)
+      function triggerLoadingState() {
+        ledgerContainer.innerHTML =
+          '<div class="state-banner">' +
+          '<div class="spinner-swiss" aria-hidden="true"></div>' +
+          '<span class="font-mono-code">[STATUS: MEMUAT INDEKS // LOADING STATE R-27]</span>' +
+          '<h3>Menyinkronkan Lokator Edisi Gallimard &amp; Sitasi Jurnal...</h3>' +
+          '<p class="text-muted">Memverifikasi penomoran halaman Le Mythe de Sisyphe (1942) dan L\'Homme révolté (1951).</p>' +
+          '</div>';
+
+        setTimeout(function () {
+          renderArchiveNormal();
+        }, 850);
+      }
+
+      // Error State (R-27)
+      function triggerErrorState() {
+        ledgerContainer.innerHTML =
+          '<div class="state-banner" style="border-left: 4px solid var(--accent);">' +
+          '<span class="font-mono-code" style="color:var(--accent);">[STATUS: GANGGUAN SINKRONISASI // ERROR STATE R-27]</span>' +
+          '<h3>Gagal Memuat Basis Data Referensi Eksternal</h3>' +
+          '<p class="text-muted">Simulasi kondisi galat diaktifkan untuk memverifikasi ketahanan antarmuka (R-27). Klik tombol di bawah untuk memulihkan indeks lokal.</p>' +
+          '<button type="button" class="btn-swiss btn-swiss-primary" id="error-recover-btn">Pulihkan Katalog Lokal Sekarang</button>' +
+          '</div>';
+
+        document.getElementById('error-recover-btn').addEventListener('click', function () {
+          renderArchiveNormal();
+        });
+      }
+
+      searchInput.addEventListener('input', renderArchiveNormal);
+      categorySelect.addEventListener('change', renderArchiveNormal);
+      document.getElementById('sim-loading-btn').addEventListener('click', triggerLoadingState);
+      document.getElementById('sim-error-btn').addEventListener('click', triggerErrorState);
+      document.getElementById('sim-reset-btn').addEventListener('click', function () {
+        searchInput.value = '';
+        categorySelect.value = 'ALL';
+        renderArchiveNormal();
+      });
+
+      /* ----------------------------------------------------------------------
+         7. PENGATUR TEMA TERANG / GELAP (R-21, R-34) & MENU MOBILE
+         ---------------------------------------------------------------------- */
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+      // Pulihkan preferensi tema jika tersimpan
+      try {
+        const savedTheme = localStorage.getItem('arkhe_absurd_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+          themeToggleLabel.textContent = savedTheme === 'dark' ? 'TEMA: GELAP' : 'TEMA: TERANG';
+        }
+      } catch (err) {
+        // Abaikan jika penyimpanan lokal dibatasi pada iframe
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const htmlEl = document.documentElement;
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', nextTheme);
+        themeToggleLabel.textContent = nextTheme === 'dark' ? 'TEMA: GELAP' : 'TEMA: TERANG';
+        try {
+          localStorage.setItem('arkhe_absurd_theme', nextTheme);
+        } catch (err) {
+          // Abaikan
+        }
+      });
+
+      // Toggle Navigasi Mobile
+      const mobileNavBtn = document.getElementById('mobile-nav-toggle');
+      const mainNavList = document.getElementById('main-nav-list');
+
+      mobileNavBtn.addEventListener('click', function () {
+        const isOpen = mainNavList.getAttribute('data-mobile-open') === 'true';
+        mainNavList.setAttribute('data-mobile-open', String(!isOpen));
+        mobileNavBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      /* ----------------------------------------------------------------------
+         INISIALISASI AWAL SELURUH KOMPONEN INTERAKTIF
+         ---------------------------------------------------------------------- */
+      renderHeroEquation();
+      renderActiveLab();
+      renderArchetype(0);
+      renderThinkerMatrix();
+      renderCrisisSimulator();
+      renderArchiveNormal();
+    })();
+  </script>
+</body>
+</html>
